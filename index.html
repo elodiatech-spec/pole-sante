@@ -43,8 +43,13 @@ nav a:hover{color:var(--vertf)}
 .chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
 .chip b{color:#c4eb8e}
 .cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.badges{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:36px;background:rgba(255,255,255,.95);border-radius:18px;padding:12px 18px;width:fit-content;max-width:100%}
-.badges img{height:46px;width:auto}
+.badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
+.badges img{height:40px;width:auto}
+.concept{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 28px;max-width:900px}
+@media(max-width:760px){.concept{grid-template-columns:1fr}}
+.cpt{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.96);color:var(--txt);border-radius:16px;padding:12px 14px;text-decoration:none;font-size:13.5px;line-height:1.35}
+.cpt img{width:52px;height:52px;object-fit:contain;flex-shrink:0}
+.cpt b{display:block;color:var(--marine);font-size:15px;margin-bottom:2px}
 /* cards */
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
@@ -151,6 +156,8 @@ details ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:var(--doux)}
 .contact h2{color:#fff}
 .contact .lead{color:#e2e8f0;margin:12px auto 26px}
 .contact .cta-row{justify-content:center}
+.formbox{background:#fff;border-radius:22px;max-width:760px;margin:0 auto;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.formbox iframe{width:100%;height:1650px;border:0;display:block}
 footer{background:var(--marine2);color:#cbd5e1;font-size:14px;padding:30px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 footer a{color:#c4eb8e}
@@ -177,9 +184,14 @@ footer a{color:#c4eb8e}
 <!-- HERO -->
 <div class="hero" id="top">
   <div class="wrap">
-    <span class="eyebrow" style="color:#c4eb8e">Pôle Santé · Concept Care · Martinique</span>
+    <span class="eyebrow" style="color:#c4eb8e">Pôle Santé · Concept Care</span>
     <h1>Structurez votre pharmacie en un <span>modèle économique d'avenir</span></h1>
-    <p class="sub">Téléconsultation assistée, entretiens pharmaceutiques, prévention et dépistage : trois espaces rémunérés par l'Assurance Maladie, installés et pris en main avec votre équipe en 30 jours.</p>
+    <p class="sub">Le Pôle Santé est un concept clé en main qui installe dans votre officine <b>trois espaces de santé</b>, rémunérés par l'Assurance Maladie. ElodiaTech les aménage, forme votre équipe et vous accompagne jusqu'aux premiers actes facturés.</p>
+    <div class="concept">
+      <a href="#espaces" class="cpt"><img src="icone-teleconsultation.png" alt=""><span><b>1. Téléconsultation assistée</b>Un médecin à distance, examen avec objets connectés</span></a>
+      <a href="#espaces" class="cpt"><img src="icone-entretiens.png" alt=""><span><b>2. Entretiens pharmaceutiques</b>Suivi des patients chroniques, payé à l'acte</span></a>
+      <a href="#espaces" class="cpt"><img src="icone-prevention.png" alt=""><span><b>3. Prévention et dépistage</b>Vaccination, TROD, bilans, campagnes</span></a>
+    </div>
     <div class="chips">
       <span class="chip">Formule Complète <b>4 999 € TTC</b></span>
       <span class="chip">Déjà équipé en téléconsultation : <b>2 999 € TTC</b></span>
@@ -189,14 +201,7 @@ footer a{color:#c4eb8e}
       <a class="btn btn-v" href="#contact">Réserver mon audit offert</a>
       <a class="btn btn-w" href="#simulateur">Simuler les honoraires de mon officine</a>
     </div>
-    <div class="badges">
-      <img src="logo-classe-medical2A.png" alt="Dispositif médical CE classe IIa">
-      <img src="logo-hds.png" alt="Hébergement de données de santé">
-      <img src="logo-rgpd.png" alt="Conforme RGPD">
-      <img src="logo-garantie-2ans.png" alt="Garantie 2 ans">
-      <img src="logo-made-in-france.png" alt="Made in France">
-      <img src="logo-conforme-convention.png" alt="Conforme à la convention pharmaceutique">
-    </div>
+
   </div>
 </div>
 
@@ -207,9 +212,9 @@ footer a{color:#c4eb8e}
     <h2>Vos nouvelles missions sont rémunérées. Encore faut-il les organiser.</h2>
     <p class="lead">Depuis 2023, la réglementation a élargi le rôle du pharmacien. Les actes existent, les tarifs sont fixés : ce qui manque souvent, c'est l'espace, la méthode et le temps pour former l'équipe.</p>
     <div class="grid4">
-      <div class="card fact"><div class="n">Jan. 2025</div><h3>Entretiens payés à l'acte</h3><p>Chaque entretien est facturé le jour où il est réalisé, sans attendre la fin de la séquence.</p></div>
+      <div class="card fact"><div class="n">À l'acte</div><h3>Les entretiens sont payés à l'acte</h3><p>Depuis le 8 janvier 2025, chaque entretien est facturé le jour où il est réalisé, sans attendre la fin de la séquence.</p></div>
       <div class="card fact"><div class="n">Dès 11 ans</div><h3>Vous prescrivez et vaccinez</h3><p>Les vaccins du calendrier, après la formation prévue par l'arrêté du 8 août 2023.</p></div>
-      <div class="card fact"><div class="n">Juin 2024</div><h3>TROD et antibiotique</h3><p>Angine et cystite : test à l'officine et délivrance de l'antibiotique si le test est positif.</p></div>
+      <div class="card fact"><div class="n">Test + traitement</div><h3>Angine et cystite à l'officine</h3><p>Le TROD est réalisé à l'officine et, s'il est positif, vous délivrez l'antibiotique sans ordonnance (depuis juin 2024).</p></div>
       <div class="card fact"><div class="n">29,60 €</div><h3>La téléconsultation en Martinique</h3><p>Tarif du généraliste, pris en charge comme une consultation. Pour vous : un forfait d'équipement puis une rémunération annuelle.</p></div>
     </div>
     <p class="src">Sources : convention nationale pharmaceutique et avenants ; arrêtés du 8 août 2023 et du 17 juin 2024 ; ameli.fr (tarifs Guadeloupe-Martinique, décembre 2026 ; assistance à la téléconsultation, mai 2026).</p>
@@ -232,9 +237,18 @@ footer a{color:#c4eb8e}
           <li>Forfait assistance, par an<b>jusqu'à 750 €</b></li>
           <li>Code traceur TLM, par téléconsultation<b>0,01 €</b></li>
         </ul>
+        <p style="margin:0 0 6px;font-size:13px;font-weight:700;color:var(--marine)">Medispot ONE :</p>
+        <div class="badges" title="Medispot ONE">
+  <img src="logo-classe-medical2A.png" alt="Dispositif médical CE classe IIa">
+  <img src="logo-hds.png" alt="Hébergement de données de santé">
+  <img src="logo-rgpd.png" alt="Conforme RGPD">
+  <img src="logo-garantie-2ans.png" alt="Garantie 2 ans">
+  <img src="logo-made-in-france.png" alt="Made in France">
+  <img src="logo-conforme-convention.png" alt="Conforme à la convention pharmaceutique">
+</div>
         <details><summary>Ce que nous installons</summary><ul>
           <li>Medispot ONE : dispositif médical CE classe IIa, 260 g, 6 outils (tension, température, saturation, otoscope, stéthoscope, fréquence cardiaque), 8 h d'autonomie, garantie 2 ans.</li>
-          <li>Compatible avec la plateforme de téléconsultation de votre choix.</li>
+          <li>Utilisable avec la plateforme de rendez-vous en ligne de votre choix (ClikOdoc, Doctolib, Maiia…).</li>
           <li>Déjà équipé (Medadom ou autre) ? Nous intégrons votre solution : formule Connect.</li>
           <li>Local fermé, installation du patient, formation de l'équipe à l'accompagnement.</li></ul></details>
       </div>
@@ -314,7 +328,7 @@ footer a{color:#c4eb8e}
           <div class="kv"><span>Honoraires les années suivantes</span><b id="r-an2"></b></div>
           <div class="roi"><div class="k">Retour sur investissement</div><div class="v" id="r-roi">–</div></div>
         </div>
-        <p class="note">Simulation indicative : honoraires bruts versés par l'Assurance Maladie, hors marge sur les produits délivrés et hors activité induite. Aucun résultat n'est garanti. Années suivantes : suivi à 31,50 € par patient accompagné, mêmes volumes pour les autres actes, sans forfait équipement. Abonnement à la plateforme de téléconsultation non inclus.</p>
+        <p class="note">Simulation indicative : honoraires bruts versés par l'Assurance Maladie, hors marge sur les produits délivrés et hors activité induite. Aucun résultat n'est garanti. Années suivantes : suivi à 31,50 € par patient accompagné, mêmes volumes pour les autres actes, sans forfait équipement. Abonnement à la plateforme de rendez-vous en ligne non inclus.</p>
         <a class="btn btn-v" style="width:100%;justify-content:center" href="#contact">Recevoir une étude personnalisée</a>
       </div>
     </div>
@@ -340,12 +354,12 @@ footer a{color:#c4eb8e}
         <tr><td class="lbl">Site d'information patients aux couleurs de l'officine</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr>
         <tr><td class="lbl">Paramétrage des codes et contrôle de la facturation<small>Déclaration amelipro, premières FSE, suivi des rejets</small></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr>
         <tr><td class="lbl">Plan de démarrage sur 30 jours et indicateurs de pilotage</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr>
-        <tr><td class="lbl">Passage de Connect à Complète dans les 12 mois<small>Seule la différence est due</small></td><td><span class="no">—</span></td><td><span class="ok">✓</span></td></tr>
+        <tr><td class="lbl">Vous voulez ensuite le Medispot ONE ?<small>Si, dans les 12 mois, vous remplacez votre solution actuelle par le Medispot ONE, vous ne payez que le matériel : 2 000 € TTC (2 690 € avec écran), au lieu de repayer l'offre complète.</small></td><td><span class="no">—</span></td><td><span class="ok">✓</span></td></tr>
       </tbody>
     </table>
     <div class="excl">
       <div class="card"><b style="color:var(--marine)">Non inclus</b><ul>
-        <li>L'abonnement à la plateforme de téléconsultation : vous choisissez celle qui vous convient.</li>
+        <li>L'abonnement à votre plateforme de rendez-vous en ligne (type ClikOdoc, Doctolib, Maiia…), que vous choisissez librement.</li>
         <li>Les consommables (embouts, produits de désinfection) et les produits de santé.</li>
         <li>Les formations réglementaires obligatoires (vaccination, TROD), dispensées par des organismes habilités : nous vous orientons.</li></ul></div>
       <div class="card"><b style="color:var(--marine)">Bon à savoir</b><ul>
@@ -397,11 +411,11 @@ footer a{color:#c4eb8e}
     <span class="eyebrow">Questions fréquentes</span>
     <h2 style="margin-bottom:26px">Vos questions avant de vous lancer</h2>
     <details><summary>J'ai déjà Medadom (ou une autre solution). Le Pôle Santé m'intéresse-t-il ?</summary><p>Oui : c'est la formule Connect, à 2 999 € TTC. Nous conservons votre solution et l'intégrons au parcours du Pôle Santé (signalétique, local, accompagnement), et vous bénéficiez de l'ensemble des espaces 2 et 3. Vérifiez simplement que votre contrat permet l'aménagement prévu.</p></details>
-    <details><summary>Quelle plateforme de téléconsultation utiliser ? Y a-t-il un abonnement ?</summary><p>Le Medispot ONE est compatible avec la plateforme de votre choix. L'abonnement à la plateforme n'est pas inclus dans l'offre. Pour que les téléconsultations soient remboursées, la plateforme doit être une société de téléconsultation agréée par le ministère de la Santé.</p></details>
+    <details><summary>Faut-il une plateforme de rendez-vous ? Est-elle incluse ?</summary><p>Les patients prennent rendez-vous avec le médecin téléconsultant via une plateforme de rendez-vous en ligne (type ClikOdoc, Doctolib, Maiia…). Vous choisissez librement la vôtre ; son abonnement n'est pas inclus dans l'offre Pôle Santé. Le Medispot ONE s'utilise quelle que soit la plateforme retenue.</p></details>
     <details><summary>Est-ce conforme à la convention pharmaceutique ?</summary><p>Oui. Tous les actes présentés sont prévus par la convention nationale des pharmaciens et ses avenants, ou par les arrêtés en vigueur. Nos livrets citent leurs sources officielles (ameli.fr, Ordre des pharmaciens, HAS, ARS) et sont mis à jour à chaque évolution.</p></details>
     <details><summary>Combien de temps faut-il à mon équipe ?</summary><p>Le déploiement se fait en 30 jours. La formation est organisée par espace, en sessions courtes compatibles avec l'activité de l'officine. Les livrets et les quiz permettent ensuite à chacun de progresser à son rythme.</p></details>
     <details><summary>Les montants du simulateur sont-ils garantis ?</summary><p>Non. Les tarifs sont officiels, mais les honoraires dépendent de votre activité réelle : repérage au comptoir, créneaux, organisation. C'est précisément ce que l'accompagnement travaille avec votre équipe.</p></details>
-    <details><summary>Qui est ElodiaTech ?</summary><p>ElodiaTech, ingénierie médicale, est basée à Saint-Joseph, en Martinique. Elle accompagne les professionnels et structures de santé des outre-mer : création de structures, projets de santé, financement, outils numériques et facturation. Interlocuteur unique sur place, SAV local.</p></details>
+    <details><summary>Qui est ElodiaTech ?</summary><p>ElodiaTech est la start'up qui développe la santé de proximité. Basée à Saint-Joseph, en Martinique, elle conçoit des solutions concrètes pour rapprocher les soins des patients : téléconsultation, organisation des officines et des structures de santé, outils numériques et accompagnement à la facturation. Vous avez un interlocuteur unique sur place et un SAV local.</p></details>
   </div>
 </section>
 
@@ -409,13 +423,11 @@ footer a{color:#c4eb8e}
 <section class="contact" id="contact">
   <div class="wrap">
     <h2>Réservez votre audit offert</h2>
-    <p class="lead">Nous venons à l'officine, étudions votre espace et votre patientèle, et vous remettons une proposition chiffrée. Réponse sous 48 h.</p>
-    <div class="cta-row">
-      <a class="btn btn-w" href="mailto:frederic.arnobe@elodiatech.fr?subject=Audit%20P%C3%B4le%20Sant%C3%A9%20offert&body=Bonjour%2C%0A%0AJe%20souhaite%20r%C3%A9server%20l'audit%20offert%20du%20P%C3%B4le%20Sant%C3%A9.%0A%0APharmacie%20%3A%0ACommune%20%3A%0AT%C3%A9l%C3%A9phone%20%3A%0AD%C3%A9j%C3%A0%20%C3%A9quip%C3%A9%20en%20t%C3%A9l%C3%A9consultation%20(oui%2Fnon%2C%20laquelle)%20%3A%0A">Écrire pour réserver</a>
-      <a class="btn btn-v" href="https://wa.me/596696412255?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20l'audit%20offert%20du%20P%C3%B4le%20Sant%C3%A9." target="_blank" rel="noopener">WhatsApp</a>
-      <a class="btn btn-w" href="tel:+596696412255">0696 41 22 55</a>
+    <p class="lead">Remplissez ce formulaire en 2 minutes : nous venons à l'officine, étudions votre espace et votre patientèle, et vous remettons une proposition chiffrée. Réponse sous 48 h.</p>
+    <div class="formbox">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScaFwP65n_S8Jw5f9HCM0Z4_MSlKjlaWfq8Wuod3Ys-Fe78wA/viewform?embedded=true" title="Formulaire de demande d'audit Pôle Santé" loading="lazy">Chargement du formulaire…</iframe>
     </div>
-    <p style="margin-top:20px;color:#e2e8f0;font-size:15px">Frédéric ARNOBE · ElodiaTech · frederic.arnobe@elodiatech.fr</p>
+    <p style="margin-top:18px;color:#e2e8f0;font-size:15px">Le formulaire ne s'affiche pas ? <a href="https://docs.google.com/forms/d/e/1FAIpQLScaFwP65n_S8Jw5f9HCM0Z4_MSlKjlaWfq8Wuod3Ys-Fe78wA/viewform" target="_blank" rel="noopener" style="color:#c4eb8e">Ouvrez-le dans un nouvel onglet</a> · ou appelez Frédéric ARNOBE au <a href="tel:+596696412255" style="color:#c4eb8e">0696 41 22 55</a></p>
   </div>
 </section>
 
