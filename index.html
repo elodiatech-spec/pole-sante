@@ -1,1288 +1,476 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Le Pôle Santé | Concept Care — L'officine au Service du Territoire</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        eg: {
-                            50:'#f2fae6',100:'#e1f5c4',200:'#c4eb8e',
-                            400:'#95d24e',500:'#7dc23f',600:'#5fa028',700:'#4a7d1e',
-                        },
-                        en: {
-                            50:'#eef2fb',100:'#d5dfef',200:'#aab8de',
-                            500:'#3060c0',600:'#1a3570',700:'#142855',800:'#0e1c3a',900:'#080f1f',
-                        },
-                        eb: { 500:'#2196C8', 600:'#1a7aaa' },
-                        pharma: { 50:'#f0fdfa',100:'#ccfbf1',500:'#14b8a6',700:'#0f766e' },
-                        prev:   { 50:'#fdf4ff',100:'#fae8ff',500:'#a855f7',700:'#7e22ce' },
-                        croiss: { 50:'#fff7ed',100:'#ffedd5',500:'#f97316',700:'#c2410c' },
-                        territ: { 50:'#fef2f2',100:'#fee2e2',500:'#ef4444',700:'#b91c1c' },
-                        warning:{ 50:'#fffbeb',100:'#fef3c7',500:'#f59e0b',700:'#b45309' },
-                    },
-                    fontFamily: { sans: ['Inter','system-ui','sans-serif'] }
-                }
-            }
-        }
-    </script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
-        .page-content { display:none; animation: fadeIn .4s ease-out; }
-        .page-content.active { display:block; }
-        @keyframes fadeIn { from{opacity:0;transform:translateY(15px)} to{opacity:1;transform:translateY(0)} }
-        .nav-scroll::-webkit-scrollbar { display:none; }
-        .nav-scroll { -ms-overflow-style:none; scrollbar-width:none; }
-        .card-hover { transition:all .3s ease; }
-        .card-hover:hover { transform:translateY(-6px); box-shadow:0 20px 50px rgba(26,53,112,.12); }
-        .btn-primary { background:#7dc23f; color:#fff; border-radius:9999px; font-weight:700; padding:.75rem 1.75rem; transition:all .2s; display:inline-block; }
-        .btn-primary:hover { background:#5fa028; }
-        .btn-secondary { background:#fff; color:#1a3570; border:2px solid #7dc23f; border-radius:9999px; font-weight:700; padding:.75rem 1.75rem; transition:all .2s; display:inline-block; }
-        .btn-secondary:hover { background:#f2fae6; }
-        .nav-btn-item { position:relative; }
-        .nav-btn-item::after { content:''; position:absolute; bottom:0; left:0; width:0; height:3px; background:#7dc23f; transition:width .25s ease; }
-        .nav-btn-item.nav-active::after, .nav-btn-item:hover::after { width:100%; }
-        .nav-btn-item.nav-active .nav-btn { color:#7dc23f; }
-        .hero-photo-bg {
-            background-image: linear-gradient(135deg, rgba(125,194,63,0.48) 0%, rgba(26,53,112,0.45) 100%), url('photo telemdecine pole sante.png');
-            background-size: cover;
-            background-position: center;
-        }
-        .section-dark { background:#1a3570; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pôle Santé · Concept Care | ElodiaTech</title>
+<meta name="description" content="Le Pôle Santé : téléconsultation assistée, entretiens pharmaceutiques et prévention, clés en main pour les pharmacies de Martinique. Audit offert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--vert:#7dc23f;--vertf:#5fa028;--vertp:#f2fae6;--marine:#1a3570;--marine2:#142855;--bleu:#2196c8;--bleup:#eef2fb;--gris:#f5f7fa;--txt:#334155;--doux:#64748b;--bord:#e2e8f0;--teal:#14b8a6;--violet:#a855f7}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--txt);background:#fff;line-height:1.55}
+img{max-width:100%;display:block}
+a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+h1,h2,h3{color:var(--marine);margin:0;line-height:1.15}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:900;letter-spacing:-.5px}
+.eyebrow{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--vertf);margin-bottom:10px}
+.lead{font-size:18px;color:var(--doux);max-width:760px;margin:12px 0 0}
+section{padding:72px 0}
+.alt{background:var(--gris)}
+.btn{display:inline-flex;align-items:center;gap:8px;font-weight:800;border-radius:999px;padding:14px 26px;text-decoration:none;border:2px solid transparent;cursor:pointer;font-size:16px;transition:.2s}
+.btn-v{background:var(--vert);color:#fff}.btn-v:hover{background:var(--vertf)}
+.btn-w{background:#fff;color:var(--marine);border-color:#fff}.btn-w:hover{background:var(--vertp)}
+.btn-o{background:transparent;color:var(--marine);border-color:var(--vert)}.btn-o:hover{background:var(--vertp)}
+/* header */
+header{position:sticky;top:0;z-index:50;background:#fff;box-shadow:0 2px 12px rgba(26,53,112,.08)}
+.hbar{display:flex;align-items:center;gap:20px;height:68px}
+.hbar .logo{height:44px;width:auto}
+nav{display:flex;gap:22px;margin-left:auto}
+nav a{text-decoration:none;font-weight:700;font-size:15px;color:var(--marine)}
+nav a:hover{color:var(--vertf)}
+.hbar .btn{padding:10px 18px;font-size:14px}
+@media(max-width:900px){nav{display:none}.hbar .btn{margin-left:auto}}
+/* hero */
+.hero{position:relative;color:#fff;padding:90px 0 70px;background:linear-gradient(115deg,rgba(20,40,85,.94) 0%,rgba(26,53,112,.82) 45%,rgba(26,53,112,.25) 100%),url('cabine-teleconsultation.jpg') center/cover}
+.hero h1{color:#fff;font-size:clamp(34px,5vw,56px);font-weight:900;max-width:760px;letter-spacing:-1px}
+.hero h1 span{color:#c4eb8e}
+.hero p.sub{font-size:20px;max-width:640px;color:#e2e8f0;margin:18px 0 26px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600}
+.chip b{color:#c4eb8e}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.badges{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:36px;background:rgba(255,255,255,.95);border-radius:18px;padding:12px 18px;width:fit-content;max-width:100%}
+.badges img{height:46px;width:auto}
+/* cards */
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:34px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:34px}
+@media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
+@media(max-width:560px){.grid4{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--bord);border-radius:22px;padding:24px}
+.fact .n{font-size:30px;font-weight:900;color:var(--marine);line-height:1}
+.fact h3{font-size:17px;margin:10px 0 6px}
+.fact p{margin:0;font-size:15px;color:var(--doux)}
+.src{font-size:13px;color:var(--doux);margin-top:18px}
+.espace{display:flex;flex-direction:column;border-top:6px solid var(--vert)}
+.espace.e1{border-top-color:var(--marine)}.espace.e2{border-top-color:var(--teal)}.espace.e3{border-top-color:var(--violet)}
+.espace .ico{width:84px;height:84px;border-radius:20px;object-fit:contain;margin-bottom:14px}
+.espace .tag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--doux)}
+.espace h3{font-size:24px;margin:4px 0 10px}
+.espace p{margin:0 0 14px;color:var(--doux)}
+.actes{list-style:none;padding:0;margin:0 0 14px;border-top:1px dashed var(--bord)}
+.actes li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--bord);font-size:14.5px}
+.actes b{color:var(--marine);white-space:nowrap}
+details{margin-top:auto}
+details summary{cursor:pointer;font-weight:700;color:var(--vertf);list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary::before{content:'+ '}
+details[open] summary::before{content:'− '}
+details ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:var(--doux)}
+/* simulateur */
+.sim{display:grid;grid-template-columns:1.6fr 1fr;gap:26px;margin-top:34px;align-items:start}
+@media(max-width:980px){.sim{grid-template-columns:1fr}}
+.sim h3{font-size:19px;margin-bottom:4px}
+.sim .hint{font-size:14px;color:var(--doux);margin:0 0 14px}
+.sim .card{margin-bottom:18px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:560px){.choices{grid-template-columns:1fr}}
+.choice{display:flex;gap:10px;align-items:flex-start;border:2px solid var(--bord);border-radius:16px;padding:14px;cursor:pointer}
+.choice.on{border-color:var(--vert);background:var(--vertp)}
+.choice input{margin-top:4px;accent-color:var(--vert)}
+.opt{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:12px}
+.opt input{accent-color:var(--vert)}
+.rng{display:flex;align-items:center;gap:14px}
+.rng input{flex:1;accent-color:var(--marine)}
+.rng output{min-width:170px;text-align:right;font-size:14px}
+.rng output b{font-size:24px;color:var(--marine)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #f1f5f9}
+.row p{margin:0;font-size:14.5px;font-weight:700;color:var(--marine)}
+.row small{display:block;font-weight:400;color:var(--doux);font-size:12.5px}
+.ctr{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.ctr button{width:32px;height:32px;border-radius:50%;border:2px solid var(--vert);background:#fff;color:var(--vertf);font-weight:900;font-size:18px;cursor:pointer;line-height:1}
+.ctr button.p{background:var(--vert);color:#fff}
+.ctr input{width:58px;text-align:center;border:1px solid var(--bord);border-radius:8px;padding:5px;font-weight:700;font-size:15px}
+.res{position:sticky;top:90px}
+.res .big{background:var(--marine);color:#fff;border-radius:22px;padding:24px}
+.res .big .k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c4eb8e}
+.res .big .v{font-size:46px;font-weight:900;color:#95d24e;line-height:1.05;margin:6px 0 16px}
+.bar{font-size:14px;margin-bottom:10px}
+.bar div:first-child{display:flex;justify-content:space-between}
+.bar .t{height:8px;border-radius:9px;background:rgba(255,255,255,.15);margin-top:5px}
+.bar .t i{display:block;height:8px;border-radius:9px}
+.kv{display:flex;justify-content:space-between;font-size:15px;padding:6px 0}
+.kv b{color:var(--marine)}
+.roi{background:var(--vertp);border:1px solid #c4eb8e;border-radius:16px;text-align:center;padding:14px;margin-top:8px}
+.roi .k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--vertf)}
+.roi .v{font-size:30px;font-weight:900;color:var(--vertf)}
+.note{font-size:12.5px;color:var(--doux);line-height:1.5}
+/* offre */
+.cmp{width:100%;border-collapse:separate;border-spacing:0;margin-top:34px;background:#fff;border-radius:22px;overflow:hidden;border:1px solid var(--bord);font-size:15px}
+.cmp th,.cmp td{padding:13px 16px;border-bottom:1px solid var(--bord);text-align:left;vertical-align:top}
+.cmp thead th{background:var(--marine);color:#fff;font-size:16px}
+.cmp thead th.c2{background:var(--vertf)}
+.cmp thead th small{display:block;font-weight:500;opacity:.85;font-size:13px}
+.cmp thead th .px{display:block;font-size:30px;font-weight:900;margin-top:4px}
+.cmp td:nth-child(2),.cmp td:nth-child(3){text-align:center;width:24%}
+.cmp tr:nth-child(even) td{background:#fafbfc}
+.ok{color:var(--vertf);font-weight:900;font-size:18px}.no{color:#cbd5e1;font-size:18px}
+.cmp td.lbl{font-weight:600;color:var(--marine)}
+.cmp td.lbl small{display:block;font-weight:400;color:var(--doux)}
+@media(max-width:700px){.cmp{font-size:13.5px}.cmp th,.cmp td{padding:10px 8px}.cmp thead th .px{font-size:19px;white-space:nowrap}.badges img{height:38px}}
+.excl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+@media(max-width:760px){.excl{grid-template-columns:1fr}}
+.excl ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+.step{background:#fff;border:1px solid var(--bord);border-radius:18px;padding:18px}
+.step b{display:block;color:var(--vertf);font-size:13px;text-transform:uppercase;letter-spacing:.08em}
+.step h4{margin:4px 0 6px;color:var(--marine);font-size:17px}
+.step p{margin:0;font-size:14px;color:var(--doux)}
+.livrables{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:22px}
+@media(max-width:860px){.livrables{grid-template-columns:1fr 1fr}}
+.liv{text-align:center}
+.liv img{border-radius:10px;box-shadow:0 10px 30px rgba(26,53,112,.15);margin:0 auto 10px;max-height:260px;width:auto}
+.liv b{color:var(--marine);display:block}
+.liv span{font-size:13.5px;color:var(--doux)}
+/* référence */
+.ref{display:grid;grid-template-columns:1.1fr 1fr;gap:30px;align-items:center}
+@media(max-width:860px){.ref{grid-template-columns:1fr}}
+.ref img{border-radius:22px}
+.ref ul{padding-left:18px}
+/* faq */
+.faq details{background:#fff;border:1px solid var(--bord);border-radius:16px;padding:16px 20px;margin-bottom:12px}
+.faq summary{font-size:16.5px;color:var(--marine)}
+.faq summary::before{color:var(--vertf)}
+.faq p{margin:10px 0 0;color:var(--txt)}
+/* contact */
+.contact{background:linear-gradient(135deg,var(--vertf) 0%,var(--marine) 100%);color:#fff;text-align:center}
+.contact h2{color:#fff}
+.contact .lead{color:#e2e8f0;margin:12px auto 26px}
+.contact .cta-row{justify-content:center}
+footer{background:var(--marine2);color:#cbd5e1;font-size:14px;padding:30px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
+footer a{color:#c4eb8e}
+.mcta{display:none}
+@media(max-width:700px){.mcta{display:flex;position:fixed;bottom:12px;left:12px;right:12px;z-index:60;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}footer{padding-bottom:90px}}
+</style>
 </head>
-<body class="bg-white text-slate-700 min-h-screen flex flex-col font-sans">
+<body>
 
-<!-- ═══════════ HEADER ═══════════ -->
-<header class="bg-white sticky top-0 shadow-md z-50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex items-center justify-between h-16 gap-4">
-            <!-- Logo left -->
-            <div class="flex items-center gap-3 shrink-0">
-                <img src="logo-pole-sante.png" alt="le Pôle Santé — Concept care" class="h-11 w-auto">
-            </div>
-
-            <!-- Nav tabs -->
-            <nav class="overflow-x-auto nav-scroll flex-1">
-                <ul class="flex w-max ml-auto" id="nav-tabs">
-                    <li class="nav-btn-item nav-active">
-                        <button onclick="showPage('concept')" class="nav-btn px-4 py-5 text-sm font-bold text-en-600 whitespace-nowrap transition-colors" data-target="concept">le Pôle Santé</button>
-                    </li>
-                    <li class="nav-btn-item">
-                        <button onclick="showPage('croissance')" class="nav-btn px-4 py-5 text-sm font-bold text-en-600 hover:text-eg-500 whitespace-nowrap transition-colors" data-target="croissance">Levier de Croissance</button>
-                    </li>
-                    <li class="nav-btn-item">
-                        <button onclick="showPage('simulateur')" class="nav-btn px-4 py-5 text-sm font-bold text-en-600 hover:text-eg-500 whitespace-nowrap transition-colors" data-target="simulateur">Simulateur de gains</button>
-                    </li>
-                    <li class="nav-btn-item">
-                        <button onclick="showPage('territoire')" class="nav-btn px-4 py-5 text-sm font-bold text-en-600 hover:text-eg-500 whitespace-nowrap transition-colors" data-target="territoire">Contexte Territorial</button>
-                    </li>
-                </ul>
-            </nav>
-
-            <!-- Elodia Tech logo -->
-            <div class="hidden lg:flex items-center shrink-0">
-                <img src="logo-elodiatech.png" alt="Elodia Tech" class="h-11 w-auto">
-            </div>
-        </div>
-    </div>
+<header>
+  <div class="wrap hbar">
+    <a href="#top"><img class="logo" src="logo-pole-sante.png" alt="Pôle Santé · Concept Care"></a>
+    <nav>
+      <a href="#espaces">Les 3 espaces</a>
+      <a href="#simulateur">Simulateur</a>
+      <a href="#offre">L'offre</a>
+      <a href="#reference">Référence</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <a class="btn btn-v" href="#contact">Audit offert</a>
+  </div>
 </header>
 
-<main class="flex-grow w-full">
-
-<!-- ═══════════ VUE D'ENSEMBLE ═══════════ -->
-<section id="concept" class="page-content active">
-
-    <!-- Hero — full-width photo bg -->
-    <div class="hero-photo-bg w-full min-h-[520px] flex items-center">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 w-full">
-            <div class="flex flex-col lg:flex-row gap-10 items-center">
-                <!-- Left: text -->
-                <div class="flex-1">
-                    <h1 class="text-5xl md:text-6xl font-black uppercase text-white mb-3 leading-tight tracking-tight">LE PÔLE SANTÉ</h1>
-                    <div class="flex flex-wrap gap-2 mb-6">
-                        <span class="bg-eg-500 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">Concept Care</span>
-                        <span class="bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wide">conforme à votre convention</span>
-                    </div>
-                    <p class="text-eg-200 font-black text-xl italic mb-2">Transformez votre pharmacie en véritable hub de santé de proximité :</p>
-                    <p class="text-white text-lg font-bold mb-8"><span class="text-5xl font-black text-eg-300 leading-none align-middle">3</span> espaces complémentaires</p>
-                    <div class="flex flex-wrap gap-3">
-                        <button onclick="showPage('telecons')" class="bg-white text-eg-600 text-sm px-5 py-2.5 rounded-full border border-eg-200 hover:bg-eg-50 transition-colors flex items-center gap-2">
-                            <span class="bg-eg-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0">1</span>
-                            téléconsultation
-                        </button>
-                        <button onclick="showPage('entretiens')" class="bg-white text-eg-600 text-sm px-5 py-2.5 rounded-full border border-eg-200 hover:bg-eg-50 transition-colors flex items-center gap-2">
-                            <span class="bg-eg-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0">2</span>
-                            entretien pharmaceutique
-                        </button>
-                        <button onclick="showPage('prevention')" class="bg-white text-eg-600 text-sm px-5 py-2.5 rounded-full border border-eg-200 hover:bg-eg-50 transition-colors flex items-center gap-2">
-                            <span class="bg-eg-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0">3</span>
-                            prévention
-                        </button>
-                        <button onclick="showPage('simulateur')" class="bg-eg-500 text-white text-sm font-bold px-5 py-2.5 rounded-full hover:bg-eg-600 transition-colors flex items-center gap-2">
-                            Simuler mes gains →
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Right: impact card -->
-                <div class="shrink-0 w-full lg:w-96">
-                    <div class="rounded-3xl p-8 shadow-2xl border-2 border-white" style="background:rgba(125,194,63,0.35);backdrop-filter:blur(8px);">
-                        <p class="text-white font-black text-lg uppercase tracking-wide mb-4">PRENEZ UNE LONGUEUR D'AVANCE !</p>
-                        <ul class="space-y-2 mb-8 text-white text-base">
-                            <li class="flex items-start gap-2"><span class="mt-0.5 shrink-0">·</span>Générez des revenus complémentaires durables,</li>
-                            <li class="flex items-start gap-2"><span class="mt-0.5 shrink-0">·</span>Renforcez votre visibilité,</li>
-                            <li class="flex items-start gap-2"><span class="mt-0.5 shrink-0">·</span>Modernisez votre offre</li>
-                            <li class="flex items-start gap-2"><span class="mt-0.5 shrink-0">·</span>Et devenez un acteur majeur de la santé dans votre ville.</li>
-                        </ul>
-                        <a href="https://elodiatech.com/contact" target="_blank" rel="noopener" class="btn-primary w-full text-center block text-sm">
-                            Demander une démo
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- HERO -->
+<div class="hero" id="top">
+  <div class="wrap">
+    <span class="eyebrow" style="color:#c4eb8e">Pôle Santé · Concept Care · Martinique</span>
+    <h1>Structurez votre pharmacie en un <span>modèle économique d'avenir</span></h1>
+    <p class="sub">Téléconsultation assistée, entretiens pharmaceutiques, prévention et dépistage : trois espaces rémunérés par l'Assurance Maladie, installés et pris en main avec votre équipe en 30 jours.</p>
+    <div class="chips">
+      <span class="chip">Formule Complète <b>4 999 € TTC</b></span>
+      <span class="chip">Déjà équipé en téléconsultation : <b>2 999 € TTC</b></span>
+      <span class="chip">Audit <b>offert</b></span>
     </div>
-
-    <!-- KPIs — dark band -->
-    <div class="section-dark w-full py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-center">
-                    <div class="text-4xl font-black text-eg-400 mb-1">+200</div>
-                    <div class="text-sm text-white/75">Nouveaux patients captés (estimation)</div>
-                </div>
-                <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-center">
-                    <div class="text-4xl font-black text-eg-400 mb-1">+10 %</div>
-                    <div class="text-sm text-white/75">Passages mensuels (estimation)</div>
-                </div>
-                <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-center">
-                    <div class="text-4xl font-black text-eg-400 mb-1">+20 %</div>
-                    <div class="text-sm text-white/75">Fidélité patients chroniques (estimation)</div>
-                </div>
-                <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-center">
-                    <div class="text-4xl font-black text-eg-400 mb-1">1 225 €</div>
-                    <div class="text-sm text-white/75">Forfait équipement la 1re année de téléconsultation</div>
-                </div>
-            </div>
-        </div>
+    <div class="cta-row">
+      <a class="btn btn-v" href="#contact">Réserver mon audit offert</a>
+      <a class="btn btn-w" href="#simulateur">Simuler les honoraires de mon officine</a>
     </div>
-
-    <!-- Les 3 Espaces -->
-    <div class="bg-slate-50 py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p class="text-eg-500 font-bold italic text-xl text-center mb-2">Découvrez chaque espace</p>
-            <h2 class="text-3xl md:text-4xl font-black uppercase text-en-600 mb-2 text-center">Les 3 Espaces du Pôle Santé</h2>
-            <div class="mb-10"></div>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <!-- Card 1 -->
-                <div onclick="showPage('telecons')" class="cursor-pointer group bg-white rounded-3xl shadow-md card-hover overflow-hidden border border-slate-100">
-                    <div class="h-2 w-full bg-eg-500"></div>
-                    <div class="p-8">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="bg-en-100 text-en-600 text-xs font-black px-2.5 py-1 rounded-full uppercase">Espace 1</span>
-                            <span class="text-xs text-slate-400 font-medium">CE Médical IIa</span>
-                        </div>
-                        <div class="bg-en-50 w-14 h-14 rounded-2xl flex items-center justify-center text-en-600 mb-5 group-hover:scale-110 transition-transform">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                        </div>
-                        <h3 class="text-lg font-black text-en-600 mb-1">Téléconsultation Connectée</h3>
-                        <p class="text-eg-500 font-bold text-sm mb-3">Medispot ONE · ClikOdoc</p>
-                        <p class="text-slate-500 text-sm mb-4">6 dispositifs médicaux sans fil, ordonnance électronique immédiate, prise en charge Assurance Maladie. Réponse directe au désert médical.</p>
-                        <span class="inline-flex items-center gap-1 text-eg-500 font-bold text-sm group-hover:gap-2 transition-all">Découvrir <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></span>
-                        <p class="mt-3 text-xs font-black text-en-700 bg-en-50 rounded-xl px-3 py-2 border border-en-100">✦ Seule officine de votre secteur à proposer la téléconsultation certifiée CE IIa</p>
-                    </div>
-                </div>
-
-                <!-- Card 2 -->
-                <div onclick="showPage('entretiens')" class="cursor-pointer group bg-white rounded-3xl shadow-md card-hover overflow-hidden border border-slate-100">
-                    <div class="h-2 w-full bg-eg-500"></div>
-                    <div class="p-8">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="bg-pharma-100 text-pharma-700 text-xs font-black px-2.5 py-1 rounded-full uppercase">Espace 2</span>
-                            <span class="text-xs text-slate-400 font-medium">Acte rémunéré</span>
-                        </div>
-                        <div class="bg-pharma-50 w-14 h-14 rounded-2xl flex items-center justify-center text-pharma-600 mb-5 group-hover:scale-110 transition-transform">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7.5 8.25h9m-9 3H12m-9.75 1.51c0 1.6 1.123 2.994 2.707 3.227 1.129.166 2.27.293 3.423.379.35.026.67.21.865.501L12 21l2.755-3.133a1.14 1.14 0 01.865-.501 48.172 48.172 0 003.423-.379c1.584-.233 2.707-1.626 2.707-3.228V6.741c0-1.602-1.123-2.995-2.707-3.228A48.394 48.394 0 0012 3c-2.392 0-4.744.175-7.043.513C3.373 3.746 2.25 5.14 2.25 6.741v6.018z"/></svg>
-                        </div>
-                        <h3 class="text-lg font-black text-en-600 mb-1">Entretiens Pharmaceutiques</h3>
-                        <p class="text-pharma-700 font-bold text-sm mb-3">BPM · Asthme · AVK · Observance</p>
-                        <p class="text-slate-500 text-sm mb-4">Bilan Partagé de Médication pour patients 65+ / ALD / polymédiqués. Rémunération à l'acte : 68,25 € la 1re année (tarif DROM). Fidélisation extrême des chroniques.</p>
-                        <span class="inline-flex items-center gap-1 text-eg-500 font-bold text-sm group-hover:gap-2 transition-all">Découvrir <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></span>
-                        <p class="mt-3 text-xs font-black text-pharma-700 bg-pharma-50 rounded-xl px-3 py-2 border border-pharma-200">✦ Les patients chroniques restent — +20 % de fidélisation estimée</p>
-                    </div>
-                </div>
-
-                <!-- Card 3 -->
-                <div onclick="showPage('prevention')" class="cursor-pointer group bg-white rounded-3xl shadow-md card-hover overflow-hidden border border-slate-100">
-                    <div class="h-2 w-full bg-eg-500"></div>
-                    <div class="p-8">
-                        <div class="flex items-center gap-3 mb-3">
-                            <span class="bg-prev-100 text-prev-700 text-xs font-black px-2.5 py-1 rounded-full uppercase">Espace 3</span>
-                            <span class="text-xs text-slate-400 font-medium">Tous publics</span>
-                        </div>
-                        <div class="bg-prev-50 w-14 h-14 rounded-2xl flex items-center justify-center text-prev-600 mb-5 group-hover:scale-110 transition-transform">
-                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-                        </div>
-                        <h3 class="text-lg font-black text-en-600 mb-1">Prévention &amp; Dépistage</h3>
-                        <p class="text-prev-700 font-bold text-sm mb-3">Éducation à la santé / Prévention, Dépistage, Animation</p>
-                        <p class="text-slate-500 text-sm mb-4">Actions de dépistage organisé (cancers, HTA, glycémie), vaccination, animations santé, partenariats associatifs locaux.</p>
-                        <span class="inline-flex items-center gap-1 text-eg-500 font-bold text-sm group-hover:gap-2 transition-all">Découvrir <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg></span>
-                        <p class="mt-3 text-xs font-black text-prev-700 bg-prev-50 rounded-xl px-3 py-2 border border-prev-200">✦ Devenez l'acteur de santé publique incontournable de votre commune</p>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <div class="badges">
+      <img src="logo-classe-medical2A.png" alt="Dispositif médical CE classe IIa">
+      <img src="logo-hds.png" alt="Hébergement de données de santé">
+      <img src="logo-rgpd.png" alt="Conforme RGPD">
+      <img src="logo-garantie-2ans.png" alt="Garantie 2 ans">
+      <img src="logo-made-in-france.png" alt="Made in France">
+      <img src="logo-conforme-convention.png" alt="Conforme à la convention pharmaceutique">
     </div>
+  </div>
+</div>
 
-    <!-- Pourquoi maintenant -->
-    <div class="bg-white py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p class="text-eg-500 font-bold italic text-xl text-center mb-2">Le bon moment</p>
-            <h2 class="text-3xl md:text-4xl font-black uppercase text-en-600 mb-10 text-center">Pourquoi le Pôle Santé maintenant ?</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                <div class="bg-eg-50 border border-eg-100 rounded-3xl p-6 card-hover">
-                    <div class="w-14 h-14 rounded-2xl bg-eg-500 flex items-center justify-center mb-4">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.562.562 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
-                    </div>
-                    <h4 class="font-black text-en-600 text-base mb-2">Soyez le premier de votre secteur</h4>
-                    <p class="text-sm text-slate-600">Démarquez-vous définitivement de la concurrence. La première officine équipée capte la totalité des nouveaux flux patients du territoire.</p>
-                </div>
-                <div class="bg-en-50 border border-en-100 rounded-3xl p-6 card-hover">
-                    <div class="w-14 h-14 rounded-2xl bg-en-600 flex items-center justify-center mb-4">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    </div>
-                    <h4 class="font-black text-en-600 text-base mb-2">Revenus complémentaires dès J+1</h4>
-                    <p class="text-sm text-slate-600">Chaque acte est rémunéré par l'Assurance Maladie. +200 patients captés estimés la 1ère année. ROI mesuré, prévisible et immédiat.</p>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-3xl p-6 card-hover shadow-sm">
-                    <div class="w-14 h-14 rounded-2xl bg-slate-700 flex items-center justify-center mb-4">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
-                    </div>
-                    <h4 class="font-black text-en-600 text-base mb-2">100 % conforme, zéro risque</h4>
-                    <p class="text-sm text-slate-600">CE Médical Classe IIa, RGPD, HDS, convention nationale CPAM. Chaque espace est juridiquement sécurisé par nos experts.</p>
-                </div>
-                <div class="bg-croiss-50 border border-croiss-100 rounded-3xl p-6 card-hover">
-                    <div class="w-14 h-14 rounded-2xl bg-croiss-500 flex items-center justify-center mb-4">
-                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
-                    </div>
-                    <h4 class="font-black text-en-600 text-base mb-2">Partenaire local en Martinique</h4>
-                    <p class="text-sm text-slate-600">Votre interlocuteur Elodia Tech est sur place, en Martinique. SAV local, formation sur place. Pas une hotline — un partenaire de proximité.</p>
-                </div>
-            </div>
-        </div>
+<!-- POURQUOI MAINTENANT -->
+<section>
+  <div class="wrap">
+    <span class="eyebrow">Pourquoi maintenant</span>
+    <h2>Vos nouvelles missions sont rémunérées. Encore faut-il les organiser.</h2>
+    <p class="lead">Depuis 2023, la réglementation a élargi le rôle du pharmacien. Les actes existent, les tarifs sont fixés : ce qui manque souvent, c'est l'espace, la méthode et le temps pour former l'équipe.</p>
+    <div class="grid4">
+      <div class="card fact"><div class="n">Jan. 2025</div><h3>Entretiens payés à l'acte</h3><p>Chaque entretien est facturé le jour où il est réalisé, sans attendre la fin de la séquence.</p></div>
+      <div class="card fact"><div class="n">Dès 11 ans</div><h3>Vous prescrivez et vaccinez</h3><p>Les vaccins du calendrier, après la formation prévue par l'arrêté du 8 août 2023.</p></div>
+      <div class="card fact"><div class="n">Juin 2024</div><h3>TROD et antibiotique</h3><p>Angine et cystite : test à l'officine et délivrance de l'antibiotique si le test est positif.</p></div>
+      <div class="card fact"><div class="n">29,60 €</div><h3>La téléconsultation en Martinique</h3><p>Tarif du généraliste, pris en charge comme une consultation. Pour vous : un forfait d'équipement puis une rémunération annuelle.</p></div>
     </div>
-
+    <p class="src">Sources : convention nationale pharmaceutique et avenants ; arrêtés du 8 août 2023 et du 17 juin 2024 ; ameli.fr (tarifs Guadeloupe-Martinique, décembre 2026 ; assistance à la téléconsultation, mai 2026).</p>
+  </div>
 </section>
 
-<!-- ═══════════ ESPACE 1 — TÉLÉCONSULTATION ═══════════ -->
-<section id="telecons" class="page-content">
-
-    <!-- Section header -->
-    <div class="bg-en-600 w-full px-4 sm:px-6 lg:px-8 py-12">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-            <div>
-                <div class="text-xs uppercase tracking-widest text-eg-300 mb-2 font-bold">Espace 1 · Certifié CE Médical IIa</div>
-                <h2 class="text-4xl font-black uppercase text-white mb-2">Téléconsultation Connectée</h2>
-                <p class="text-white/75 text-lg italic font-bold">Pallier le désert médical et capter de nouveaux flux patients.</p>
-            </div>
-            <div class="shrink-0">
-                <img src="https://elodiatech.com/wp-content/uploads/2025/01/Telemedecine-par-ElodiaTech-6.png" alt="Elodia recommande ClikOdoc — Téléconsultation" class="h-20 w-auto">
-            </div>
-        </div>
+<!-- 3 ESPACES -->
+<section class="alt" id="espaces">
+  <div class="wrap">
+    <span class="eyebrow">Le concept</span>
+    <h2>Trois espaces, un seul parcours patient</h2>
+    <p class="lead">Chaque espace est rémunéré, tracé et relié au médecin traitant. Tarifs des départements d'outre-mer (DROM).</p>
+    <div class="grid3">
+      <div class="card espace e1">
+        <img class="ico" src="icone-teleconsultation.png" alt="">
+        <span class="tag">Espace 1</span><h3>Téléconsultation assistée</h3>
+        <p>Un médecin à distance, un examen avec des objets connectés, une ordonnance délivrée sur place.</p>
+        <ul class="actes">
+          <li>Forfait équipement, 1re année<b>1 225 €</b></li>
+          <li>Forfait assistance, par an<b>jusqu'à 750 €</b></li>
+          <li>Code traceur TLM, par téléconsultation<b>0,01 €</b></li>
+        </ul>
+        <details><summary>Ce que nous installons</summary><ul>
+          <li>Medispot ONE : dispositif médical CE classe IIa, 260 g, 6 outils (tension, température, saturation, otoscope, stéthoscope, fréquence cardiaque), 8 h d'autonomie, garantie 2 ans.</li>
+          <li>Compatible avec la plateforme de téléconsultation de votre choix.</li>
+          <li>Déjà équipé (Medadom ou autre) ? Nous intégrons votre solution : formule Connect.</li>
+          <li>Local fermé, installation du patient, formation de l'équipe à l'accompagnement.</li></ul></details>
+      </div>
+      <div class="card espace e2">
+        <img class="ico" src="icone-entretiens.png" alt="">
+        <span class="tag">Espace 2</span><h3>Entretiens pharmaceutiques</h3>
+        <p>Accompagner les patients chroniques, sécuriser leurs traitements, en lien avec le médecin.</p>
+        <ul class="actes">
+          <li>AVK, AOD, asthme, 1re année<b>52,50 €</b></li>
+          <li>Bilan partagé de médication, 1re année<b>68,25 €</b></li>
+          <li>Anticancéreux oraux, 1re année<b>63 € ou 84 €</b></li>
+          <li>Mon Bilan Prévention<b>31,50 €</b></li>
+        </ul>
+        <details><summary>Les 8 dispositifs couverts</summary><ul>
+          <li>AVK, AOD, asthme, anticancéreux oraux, bilan partagé de médication : séquences annuelles, puis 31,50 € par an en suivi.</li>
+          <li>Femme enceinte et opioïdes de palier II : 5,25 € l'entretien.</li>
+          <li>Mon Bilan Prévention : 31,50 €, pris en charge à 100 %.</li>
+          <li>Livret de 36 pages : méthode, fiches pratiques, codes, facturation sans rejet.</li></ul></details>
+      </div>
+      <div class="card espace e3">
+        <img class="ico" src="icone-prevention.png" alt="">
+        <span class="tag">Espace 3</span><h3>Prévention et dépistage</h3>
+        <p>Des missions en accès direct qui amènent de nouveaux patients au comptoir.</p>
+        <ul class="actes">
+          <li>Vaccination : injection<b>7,88 €</b></li>
+          <li>Prescription + injection<b>10,08 €</b></li>
+          <li>TROD angine ou cystite<b>10,50 € / 15,75 €</b></li>
+          <li>Kit de dépistage colorectal<b>3 €</b></li>
+        </ul>
+        <details><summary>Les missions couvertes</summary><ul>
+          <li>Vaccination, TROD angine et cystite, Mon Bilan Prévention, kit colorectal, contraception d'urgence, arrêt du tabac.</li>
+          <li>Calendrier des campagnes et animations avec les partenaires du territoire.</li>
+          <li>Relais de santé publique : 3114, chlordécone, dengue, sargasses, brumes de sable.</li>
+          <li>Livret de 54 pages avec 8 fiches pratiques.</li></ul></details>
+      </div>
     </div>
-
-    <div class="bg-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <!-- Medispot ONE -->
-            <div class="mb-12">
-                <div class="flex items-center gap-3 mb-4 border-l-4 border-eg-500 pl-4">
-                    <img src="https://elodiatech.com/wp-content/uploads/2025/05/logo-medispot-150x150.png" alt="Medispot" class="h-10 w-auto bg-white rounded-lg p-1 border border-slate-200">
-                    <h3 class="text-2xl font-black text-en-600">Le Medispot ONE — Dispositif Médical Connecté</h3>
-                </div>
-                <p class="text-slate-600 mb-7">Appareil sans fil de <strong>260 g</strong> intégrant 6 outils essentiels, <strong>8 heures d'autonomie</strong>, certifié <span class="bg-en-100 text-en-600 px-2 py-0.5 rounded font-bold text-xs">CE Médical Classe IIa</span>, conforme RGPD, hébergement HDS.</p>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                    <div class="rounded-3xl overflow-hidden shadow-lg border border-slate-200">
-                        <img src="photo medispot.webp" alt="Medispot ONE — 6 dispositifs médicaux connectés : Pression sanguine, Température, Saturation en oxygène, Otoscope, Stéthoscope, Rythme cardiaque" class="w-full h-full object-cover">
-                    </div>
-                    <div class="rounded-3xl border border-slate-200 p-6 flex flex-col justify-center space-y-3" style="background:#f8fafc">
-                        <h4 class="font-black text-en-600 text-base mb-1">Le Medispot ONE — dispositif médical multifonctions</h4>
-                        <div class="flex items-start gap-3"><div class="bg-en-100 p-1.5 rounded-lg shrink-0"><svg class="w-4 h-4 text-en-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div><p class="text-sm text-slate-600">Dispositif innovant de <strong>260 g</strong> regroupant six outils essentiels, simple et rapide à installer</p></div>
-                        <div class="flex items-start gap-3"><div class="bg-en-100 p-1.5 rounded-lg shrink-0"><svg class="w-4 h-4 text-en-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div><p class="text-sm text-slate-600">La <strong>Téléconsultation connectée</strong>, pour la prise de constantes et la télé-expertise, facile à utiliser</p></div>
-                        <div class="flex items-start gap-3"><div class="bg-eg-100 p-1.5 rounded-lg shrink-0"><svg class="w-4 h-4 text-eg-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div><p class="text-sm text-slate-600">Avec ses <strong>8 h d'autonomie</strong>, ce dispositif certifié et homologué répond aux besoins de prise en charge les plus fréquents</p></div>
-                        <div class="flex items-start gap-3"><div class="bg-eg-100 p-1.5 rounded-lg shrink-0"><svg class="w-4 h-4 text-eg-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div><p class="text-sm text-slate-600">Le médecin peut <strong>piloter le dispositif</strong>, consulter les données, prendre les mesures, diagnostiquer</p></div>
-                        <div class="pt-2">
-                            <img src="logo-offre-medispotone.png" alt="Offre Medispot ONE — Conseil, Assistance, Paramétrage, Livraison offerte, Support, Formation" class="w-full h-auto rounded-xl">
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Cabin photo -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                    <div class="rounded-3xl overflow-hidden shadow-lg border border-slate-200">
-                        <img src="photo telemdecine pole sante.png" alt="Cabine de téléconsultation — patient assisté par infirmier avec médecin en vidéo" class="w-full h-full object-cover min-h-52">
-                    </div>
-                    <div class="rounded-3xl border border-slate-200 p-6 flex flex-col justify-center space-y-3" style="background:#f8fafc">
-                        <h4 class="font-black text-en-600 text-base mb-1">La cabine — espace confidentiel dédié</h4>
-                        <div class="flex items-start gap-3"><div class="bg-eg-100 p-1.5 rounded-lg shrink-0"><svg class="w-4 h-4 text-eg-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div><p class="text-sm text-slate-600">Espace insonorisé, intimité garantie pour l'échange médecin-patient</p></div>
-                        <div class="flex items-start gap-3"><div class="bg-eg-100 p-1.5 rounded-lg shrink-0"><svg class="w-4 h-4 text-eg-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div><p class="text-sm text-slate-600">Écran HD, connexion vidéo sécurisée avec le médecin ClikOdoc</p></div>
-                        <div class="flex items-start gap-3"><div class="bg-en-100 p-1.5 rounded-lg shrink-0"><svg class="w-4 h-4 text-en-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div><p class="text-sm text-slate-600">Données médicales transmises en temps réel au praticien</p></div>
-                        <div class="flex items-start gap-3"><div class="bg-en-100 p-1.5 rounded-lg shrink-0"><svg class="w-4 h-4 text-en-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div><p class="text-sm text-slate-600">Ordonnance électronique délivrée directement à l'officine</p></div>
-                        <div class="flex items-start gap-3"><div class="bg-eg-100 p-1.5 rounded-lg shrink-0"><svg class="w-4 h-4 text-eg-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg></div><p class="text-sm text-slate-600">Interface accessible à tous, y compris seniors avec fracture numérique</p></div>
-                        <div class="flex flex-wrap gap-2 pt-3 border-t border-slate-200 mt-2">
-                            <img src="logo-classe-medical2A.png" alt="CE Dispositif Médical Classe IIa" class="h-10 w-auto">
-                            <img src="logo-rgpd.png" alt="Conforme RGPD" class="h-10 w-auto">
-                            <img src="logo-hds.png" alt="Hébergement Données de Santé" class="h-10 w-auto">
-                            <img src="logo-garantie-2ans.png" alt="Garantie 2 ans" class="h-10 w-auto">
-                            <img src="logo-made-in-france.png" alt="Made in France" class="h-10 w-auto">
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- ClikOdoc block -->
-            <div class="bg-en-600 rounded-3xl p-8 text-white mb-10">
-                <div class="flex flex-col md:flex-row gap-8 items-center">
-                    <div class="flex-1">
-                        <div class="flex items-center space-x-3 mb-4">
-                            <img src="https://elodiatech.com/wp-content/uploads/2025/01/Telemedecine-par-ElodiaTech-6.png" alt="Elodia Tech recommande ClikOdoc" class="h-20 w-auto">
-                        </div>
-                        <p class="text-white/80 mb-5">Plateforme de téléconsultation intégrée au Medispot ONE — connecte votre pharmacie à un réseau de médecins disponibles, garantissant un accès rapide aux soins pour vos patients, avec prise en charge par l'Assurance Maladie.</p>
-                        <ul class="space-y-2 text-sm">
-                            <li class="flex items-center gap-2 text-white/80"><svg class="w-4 h-4 text-eg-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Médecins disponibles 7j/7 — délai moyen &lt; 15 min</li>
-                            <li class="flex items-center gap-2 text-white/80"><svg class="w-4 h-4 text-eg-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Connexion sécurisée et chiffrée, conforme HDS</li>
-                            <li class="flex items-center gap-2 text-white/80"><svg class="w-4 h-4 text-eg-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Prise en charge par l'Assurance Maladie : téléconsultation du généraliste à 29,60 € en Martinique (plateforme agréée, parcours de soins)</li>
-                            <li class="flex items-center gap-2 text-white/80"><svg class="w-4 h-4 text-eg-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Ordonnance électronique remise immédiatement à la pharmacie</li>
-                        </ul>
-                    </div>
-                    <div class="grid grid-cols-2 gap-3 shrink-0 w-full md:w-60">
-                        <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-center"><div class="text-2xl font-black text-eg-400">&lt; 15'</div><div class="text-xs text-white/70 mt-1">Délai médecin</div></div>
-                        <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-center"><div class="text-2xl font-black text-eg-400">100 %</div><div class="text-xs text-white/70 mt-1">Couverture territoire</div></div>
-                        <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-center"><div class="text-2xl font-black text-eg-400">SS</div><div class="text-xs text-white/70 mt-1">Remboursé</div></div>
-                        <div class="bg-white/10 border border-white/20 rounded-2xl p-4 text-center"><div class="text-2xl font-black text-eg-400">+10 %</div><div class="text-xs text-white/70 mt-1">Passages/mois</div></div>
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </div>
+    <p class="src">Sources : FSPF, honoraires DROM (8 janvier 2025) ; convention pharmaceutique, avenant n° 1 ; ameli.fr, assistance à la téléconsultation en officine (29 mai 2026). TROD : sans / avec délivrance d'antibiotique. Kit colorectal : tarif métropole.</p>
+  </div>
 </section>
 
-<!-- ═══════════ ESPACE 2 — ENTRETIENS PHARMACEUTIQUES ═══════════ -->
-<section id="entretiens" class="page-content">
-
-    <!-- Section header -->
-    <div class="bg-pharma-500 w-full px-4 sm:px-6 lg:px-8 py-12">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-xs uppercase tracking-widest text-pharma-100 mb-2 font-bold">Espace 2 · Actes rémunérés</div>
-            <h2 class="text-4xl font-black uppercase text-white mb-2">Entretiens Pharmaceutiques</h2>
-            <p class="text-white/75 text-lg italic font-bold">Fidélisation extrême des patients chroniques et ALD.</p>
+<!-- SIMULATEUR -->
+<section id="simulateur">
+  <div class="wrap">
+    <span class="eyebrow">Simulateur</span>
+    <h2>Combien votre Pôle Santé peut-il rapporter ?</h2>
+    <p class="lead">Ajustez les volumes à votre officine. Le calcul utilise les tarifs officiels des DROM ; les volumes sont vos hypothèses.</p>
+    <div class="sim">
+      <div>
+        <div class="card">
+          <h3>1. Votre formule</h3>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="formule" value="complete" checked><span><b>Complète · 4 999 € TTC</b><br><small>Medispot ONE fourni et installé</small></span></label>
+            <label class="choice"><input type="radio" name="formule" value="connect"><span><b>Connect · 2 999 € TTC</b><br><small>Déjà équipé : solution conservée</small></span></label>
+          </div>
+          <label class="opt" id="w-ecran"><input type="checkbox" id="o-ecran"> Option écran pour le Medispot ONE (+ 690 € TTC)</label>
+          <label class="opt" id="w-forf" style="display:none"><input type="checkbox" id="o-forf"> Mon officine n'a jamais perçu le forfait équipement de la 1re année</label>
         </div>
-    </div>
-
-    <div class="bg-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <div class="mb-8 rounded-3xl overflow-hidden shadow-lg border border-slate-200 md:float-right md:ml-8 md:mb-4 md:w-80">
-                <img src="photo-pharmacien.png" alt="Pharmacien en entretien avec une patiente âgée — Bilan partagé de médication" class="w-full">
-                <div class="bg-pharma-50 px-4 py-2 text-xs text-pharma-700 font-bold text-center">Entretien pharmaceutique personnalisé</div>
-            </div>
-
-            <p class="text-slate-700 text-lg mb-8 leading-relaxed">L'espace d'entretien pharmaceutique est dédié au <strong>suivi structuré des patients chroniques</strong> : asthme, AVK, bilans partagés de médication (BPM), entretiens d'observance. C'est le levier de <strong>fidélisation le plus puissant</strong> de l'officine moderne, adossé à des actes remboursés reconnus par l'Assurance Maladie.</p>
-
-            <!-- BPM detail -->
-            <div class="bg-pharma-50 border border-pharma-200 rounded-3xl p-7 mb-8 clear-both">
-                <h3 class="text-2xl font-black text-en-600 mb-5 flex items-center gap-2">
-                    <svg class="w-7 h-7 text-pharma-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-                    Le Bilan Partagé de Médication (BPM)
-                </h3>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                    <div class="bg-white border border-pharma-200 rounded-2xl p-4 shadow-sm">
-                        <div class="text-xs font-black text-pharma-700 uppercase tracking-wide mb-2">Éligibilité patient</div>
-                        <ul class="text-sm text-slate-700 space-y-1.5">
-                            <li class="flex items-start gap-2"><svg class="w-4 h-4 text-pharma-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4"/></svg>Plus de <strong>65 ans</strong></li>
-                            <li class="flex items-start gap-2"><svg class="w-4 h-4 text-pharma-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4"/></svg>En <strong>ALD</strong></li>
-                            <li class="flex items-start gap-2"><svg class="w-4 h-4 text-pharma-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4"/></svg>Au moins <strong>5 molécules</strong> prescrites</li>
-                        </ul>
-                    </div>
-                    <div class="bg-white border border-pharma-200 rounded-2xl p-4 shadow-sm">
-                        <div class="text-xs font-black text-pharma-700 uppercase tracking-wide mb-2">Année N — Premier bilan</div>
-                        <ul class="text-sm text-slate-700 space-y-1.5">
-                            <li class="flex items-start gap-2"><svg class="w-4 h-4 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4"/></svg>Entretien de recueil des traitements</li>
-                            <li class="flex items-start gap-2"><svg class="w-4 h-4 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4"/></svg>Analyse complète des traitements</li>
-                            <li class="flex items-start gap-2"><svg class="w-4 h-4 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4"/></svg>Entretien-conseil personnalisé</li>
-                            <li class="mt-2 bg-eg-500 text-white font-black text-sm px-3 py-1.5 rounded-xl text-center">Rémunération : 68,25 € (année 1, DROM)</li>
-                        </ul>
-                    </div>
-                    <div class="bg-white border border-pharma-200 rounded-2xl p-4 shadow-sm">
-                        <div class="text-xs font-black text-pharma-700 uppercase tracking-wide mb-2">Année N+1 — Suivi</div>
-                        <ul class="text-sm text-slate-700 space-y-1.5">
-                            <li class="text-xs text-slate-500 mb-1 italic">Si changement de traitement :</li>
-                            <li class="flex items-start gap-2"><svg class="w-4 h-4 text-en-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4"/></svg>Actualisation analyse + entretien suivi + entretien observance — <strong>31,50 €</strong></li>
-                            <li class="text-xs text-slate-500 mb-1 italic mt-2">Sans changement :</li>
-                            <li class="flex items-start gap-2"><svg class="w-4 h-4 text-en-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 12l2 2 4-4"/></svg>2 entretiens d'observance — <strong>21,50 €</strong></li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="bg-white border border-pharma-200 rounded-2xl p-5 shadow-sm">
-                    <h4 class="font-black text-en-600 text-sm mb-3">Ce qu'Elodia fournit pour la mise en place du BPM :</h4>
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs text-slate-700">
-                        <div class="flex items-center gap-2"><svg class="w-4 h-4 text-eg-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Contexte légal complet</div>
-                        <div class="flex items-center gap-2"><svg class="w-4 h-4 text-eg-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Ciblage patients éligibles</div>
-                        <div class="flex items-center gap-2"><svg class="w-4 h-4 text-eg-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Formulaire d'adhésion</div>
-                        <div class="flex items-center gap-2"><svg class="w-4 h-4 text-eg-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Guide d'entretien cadré</div>
-                        <div class="flex items-center gap-2"><svg class="w-4 h-4 text-eg-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Vidéos d'entretiens</div>
-                        <div class="flex items-center gap-2"><svg class="w-4 h-4 text-eg-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Formation équipe</div>
-                        <div class="flex items-center gap-2"><svg class="w-4 h-4 text-eg-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Dossier patient</div>
-                        <div class="flex items-center gap-2"><svg class="w-4 h-4 text-eg-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Connexion DMP</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Other entretiens -->
-            <h3 class="text-2xl font-black text-en-600 mb-5 border-l-4 border-eg-500 pl-4">Autres Entretiens Rémunérés</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm card-hover">
-                    <h4 class="font-black text-pharma-700 mb-2">Asthme &amp; Pathologies Respiratoires</h4>
-                    <p class="text-sm text-slate-600 mb-3">Entretiens pharmaceutiques d'observance pour les patients asthmatiques — technique d'inhalation, suivi de traitement de fond, reconnaissance des crises. Particulièrement pertinent dans un contexte de pollution au chlordécone.</p>
-                    <span class="text-xs bg-pharma-100 text-pharma-700 font-bold px-2.5 py-1 rounded-full">Acte remboursé par l'AM</span>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm card-hover">
-                    <h4 class="font-black text-pharma-700 mb-2">AVK &amp; Anticoagulants</h4>
-                    <p class="text-sm text-slate-600 mb-3">Suivi des patients sous anticoagulants oraux (AVK) — éducation sur le risque hémorragique, interactions médicamenteuses, alimentation, suivi INR et ajustement de l'observance.</p>
-                    <span class="text-xs bg-pharma-100 text-pharma-700 font-bold px-2.5 py-1 rounded-full">Acte remboursé par l'AM</span>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm card-hover">
-                    <h4 class="font-black text-pharma-700 mb-2">Diabète de Type 2 &amp; HTA</h4>
-                    <p class="text-sm text-slate-600 mb-3">Entretiens d'observance sur les traitements anti-diabétiques et antihypertenseurs — priorité absolue au Nord Atlantique (HTA 35 %, diabète 14 %). Coordination avec le médecin traitant.</p>
-                    <span class="text-xs bg-warning-100 text-warning-700 font-bold px-2.5 py-1 rounded-full">Priorité territoriale</span>
-                </div>
-                <div class="bg-white border border-slate-200 rounded-3xl p-6 shadow-sm card-hover">
-                    <h4 class="font-black text-pharma-700 mb-2">Polymédication &amp; Iatrogénie</h4>
-                    <p class="text-sm text-slate-600 mb-3">Analyse des interactions médicamenteuses, prévention de la iatrogénie chez les sujets âgés polymédiqués. Directement articulé avec le BPM. Fort enjeu pour une population âgée et polypatologique.</p>
-                    <span class="text-xs bg-territ-100 text-territ-700 font-bold px-2.5 py-1 rounded-full">Enjeu gériatrique local</span>
-                </div>
-            </div>
+        <div class="card">
+          <h3>2. Téléconsultation assistée</h3>
+          <p class="hint">25 € par tranche de 5 téléconsultations dans l'année (plafond 750 €), et 1 225 € la 1re année.</p>
+          <div class="rng"><input type="range" id="tlc" min="0" max="40" value="10"><output><b id="tlc-v">10</b> téléconsultations / mois</output></div>
         </div>
+        <div class="card"><h3>3. Entretiens pharmaceutiques</h3><p class="hint">Patients accompagnés par an.</p><div id="l-ent"></div></div>
+        <div class="card"><h3>4. Prévention, dépistage, vaccination</h3><p class="hint">Actes par an, hors produit (vaccin, antibiotique) facturé à part.</p><div id="l-pre"></div></div>
+      </div>
+      <div class="res">
+        <div class="big">
+          <div class="k">Honoraires de la 1re année</div>
+          <div class="v" id="r-tot">0 €</div>
+          <div class="bar"><div><span>Téléconsultation</span><b id="r-tlc"></b></div><div class="t"><i id="b-tlc" style="background:#2196c8"></i></div></div>
+          <div class="bar"><div><span>Entretiens</span><b id="r-ent"></b></div><div class="t"><i id="b-ent" style="background:#14b8a6"></i></div></div>
+          <div class="bar"><div><span>Prévention</span><b id="r-pre"></b></div><div class="t"><i id="b-pre" style="background:#7dc23f"></i></div></div>
+        </div>
+        <div class="card" style="margin-top:14px">
+          <div class="kv"><span>Investissement Pôle Santé</span><b id="r-inv"></b></div>
+          <div class="kv"><span>Solde de la 1re année</span><b id="r-sol"></b></div>
+          <div class="kv"><span>Honoraires les années suivantes</span><b id="r-an2"></b></div>
+          <div class="roi"><div class="k">Retour sur investissement</div><div class="v" id="r-roi">–</div></div>
+        </div>
+        <p class="note">Simulation indicative : honoraires bruts versés par l'Assurance Maladie, hors marge sur les produits délivrés et hors activité induite. Aucun résultat n'est garanti. Années suivantes : suivi à 31,50 € par patient accompagné, mêmes volumes pour les autres actes, sans forfait équipement. Abonnement à la plateforme de téléconsultation non inclus.</p>
+        <a class="btn btn-v" style="width:100%;justify-content:center" href="#contact">Recevoir une étude personnalisée</a>
+      </div>
     </div>
+  </div>
 </section>
 
-<!-- ═══════════ ESPACE 3 — PRÉVENTION & DÉPISTAGE ═══════════ -->
-<section id="prevention" class="page-content">
-
-    <!-- Section header -->
-    <div class="bg-prev-500 w-full px-4 sm:px-6 lg:px-8 py-12">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-xs uppercase tracking-widest text-prev-100 mb-2 font-bold">Espace 3 · Tous publics</div>
-            <h2 class="text-4xl font-black uppercase text-white mb-2">Éducation à la Santé &amp; Prévention</h2>
-            <p class="text-white/75 text-lg italic font-bold">Dépistage, animations, partenariats — l'officine acteur de santé publique.</p>
-        </div>
+<!-- OFFRE -->
+<section class="alt" id="offre">
+  <div class="wrap">
+    <span class="eyebrow">L'offre</span>
+    <h2>Deux formules, selon votre équipement</h2>
+    <p class="lead">Le même accompagnement pour les espaces 2 et 3. La seule différence : le matériel de téléconsultation.</p>
+    <table class="cmp">
+      <thead><tr><th>Ce qui est inclus</th><th>Complète<small>Sans téléconsultation</small><span class="px">4 999 €</span><small>TTC</small></th><th class="c2">Connect<small>Déjà équipé (Medadom ou autre)</small><span class="px">2 999 €</span><small>TTC</small></th></tr></thead>
+      <tbody>
+        <tr><td class="lbl">Audit et diagnostic d'implantation<small>Officine, patientèle, espace disponible</small></td><td><span class="ok">✓</span> offert</td><td><span class="ok">✓</span> offert</td></tr>
+        <tr><td class="lbl">Medispot ONE fourni, installé, garanti 2 ans<small>Dispositif médical CE classe IIa · option écran + 690 €</small></td><td><span class="ok">✓</span></td><td><span class="no">—</span></td></tr>
+        <tr><td class="lbl">Intégration de votre solution de téléconsultation existante<small>Signalétique, local, parcours patient</small></td><td><span class="no">—</span></td><td><span class="ok">✓</span></td></tr>
+        <tr><td class="lbl">Aménagement des 3 espaces<small>Confidentialité, accessibilité PMR, signalétique</small></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr>
+        <tr><td class="lbl">Formation de l'équipe aux 3 espaces<small>Repérage au comptoir, conduite des actes, accompagnement des téléconsultations</small></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr>
+        <tr><td class="lbl">3 livrets pédagogiques personnalisés<small>Entretiens (36 p.), prévention (54 p.), téléconsultation (41 p.)</small></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr>
+        <tr><td class="lbl">Quiz d'évaluation de l'équipe<small>Noté, avec un bilan par thème envoyé au pharmacien</small></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr>
+        <tr><td class="lbl">Site d'information patients aux couleurs de l'officine</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr>
+        <tr><td class="lbl">Paramétrage des codes et contrôle de la facturation<small>Déclaration amelipro, premières FSE, suivi des rejets</small></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr>
+        <tr><td class="lbl">Plan de démarrage sur 30 jours et indicateurs de pilotage</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr>
+        <tr><td class="lbl">Passage de Connect à Complète dans les 12 mois<small>Seule la différence est due</small></td><td><span class="no">—</span></td><td><span class="ok">✓</span></td></tr>
+      </tbody>
+    </table>
+    <div class="excl">
+      <div class="card"><b style="color:var(--marine)">Non inclus</b><ul>
+        <li>L'abonnement à la plateforme de téléconsultation : vous choisissez celle qui vous convient.</li>
+        <li>Les consommables (embouts, produits de désinfection) et les produits de santé.</li>
+        <li>Les formations réglementaires obligatoires (vaccination, TROD), dispensées par des organismes habilités : nous vous orientons.</li></ul></div>
+      <div class="card"><b style="color:var(--marine)">Bon à savoir</b><ul>
+        <li>Le forfait équipement de 1 225 € n'est versé que la 1re année de téléconsultation dans l'officine.</li>
+        <li>Les rémunérations dépendent de votre activité réelle et de la convention en vigueur.</li>
+        <li>Un devis détaillé vous est remis après l'audit, avec les modalités de paiement.</li></ul></div>
     </div>
 
-    <div class="bg-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <!-- Actions de dépistage -->
-            <div class="mb-12">
-                <h3 class="text-2xl font-black text-en-600 mb-4 border-l-4 border-eg-500 pl-4">Actions de Dépistage Prioritaires</h3>
-                <div class="mb-6 rounded-3xl overflow-hidden shadow-lg border border-slate-200">
-                    <img src="mtdents.png" alt="Animation santé en pharmacie — Programme M'T Dents, public familial" class="w-full max-h-[28rem] object-cover object-top">
-                    <div class="bg-prev-50 px-4 py-2 text-xs text-prev-700 font-bold text-center">Animation santé en officine — espace Prévention &amp; Dépistage</div>
-                </div>
-
-                <p class="text-slate-600 mb-7">L'espace est un <strong>libre-service santé</strong>, avec animations programmées et accès à l'information. Les thématiques prioritaires sont choisies en fonction de l'épidémiologie locale du Nord Atlantique.</p>
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-                    <div class="bg-pink-50 border border-pink-200 rounded-3xl p-5 card-hover">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="bg-pink-500 p-2 rounded-xl"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
-                            <h4 class="font-black text-slate-900">Cancer du Sein</h4>
-                        </div>
-                        <p class="text-xs text-slate-600 mb-3">Octobre Rose — mammographie de dépistage 50-74 ans. Information sur l'auto-examen. Remise des invitations AM.</p>
-                        <span class="text-xs bg-pink-100 text-pink-700 font-bold px-2.5 py-1 rounded-full">Programme organisé</span>
-                    </div>
-                    <div class="bg-blue-50 border border-blue-200 rounded-3xl p-5 card-hover">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="bg-blue-500 p-2 rounded-xl"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg></div>
-                            <h4 class="font-black text-slate-900">Cancer Colorectal</h4>
-                        </div>
-                        <p class="text-xs text-slate-600 mb-3">Mars Bleu — remise du kit FIT 50-74 ans en officine (nouveauté). Participation locale ~20–25 % vs 34 % national : fort potentiel d'amélioration.</p>
-                        <span class="text-xs bg-blue-100 text-blue-700 font-bold px-2.5 py-1 rounded-full">Kit FIT disponible en pharmacie</span>
-                    </div>
-                    <div class="bg-purple-50 border border-purple-200 rounded-3xl p-5 card-hover">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="bg-purple-500 p-2 rounded-xl"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9"/></svg></div>
-                            <h4 class="font-black text-slate-900">Col de l'Utérus</h4>
-                        </div>
-                        <p class="text-xs text-slate-600 mb-3">Incidence et mortalité significativement plus élevées en Martinique. Promotion du test HPV-HR 30-65 ans, vaccination HPV, information sur le frottis.</p>
-                        <span class="text-xs bg-purple-100 text-purple-700 font-bold px-2.5 py-1 rounded-full">Priorité Martinique</span>
-                    </div>
-                    <div class="bg-orange-50 border border-orange-200 rounded-3xl p-5 card-hover">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="bg-orange-500 p-2 rounded-xl"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
-                            <h4 class="font-black text-slate-900">HTA &amp; Diabète</h4>
-                        </div>
-                        <p class="text-xs text-slate-600 mb-3">Mesures de tension et glycémie capillaire, TROD, dépistage du pré-diabète. HTA ~35 %, diabète ~14 % sur le territoire — priorité #1.</p>
-                        <span class="text-xs bg-orange-100 text-orange-700 font-bold px-2.5 py-1 rounded-full">TROD remboursé</span>
-                    </div>
-                    <div class="bg-eg-50 border border-eg-100 rounded-3xl p-5 card-hover">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="bg-eg-500 p-2 rounded-xl"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
-                            <h4 class="font-black text-slate-900">Vaccination</h4>
-                        </div>
-                        <p class="text-xs text-slate-600 mb-3">Grippe, COVID-19, HPV (promotion en pharmacie), Zona, DTPolio. La vaccination en pharmacie est désormais un acte rémunéré à fort impact territorial.</p>
-                        <span class="text-xs bg-eg-100 text-eg-700 font-bold px-2.5 py-1 rounded-full">Acte rémunéré</span>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-3xl p-5 card-hover">
-                        <div class="flex items-center gap-3 mb-3">
-                            <div class="bg-slate-600 p-2 rounded-xl"><svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
-                            <h4 class="font-black text-slate-900">M'T Dents &amp; SAPHYR</h4>
-                        </div>
-                        <p class="text-xs text-slate-600 mb-3">Relais des programmes nationaux M'T Dents. Formation au réseau SAPHYR (sécurisation des patients à risque). Orientation et information sur les droits.</p>
-                        <span class="text-xs bg-slate-200 text-slate-700 font-bold px-2.5 py-1 rounded-full">Programme national</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Communication & Partenariats -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                <div>
-                    <h3 class="text-xl font-black text-en-600 mb-4 border-l-4 border-eg-500 pl-4">Communication</h3>
-                    <div class="space-y-3">
-                        <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-start gap-3 shadow-sm card-hover">
-                            <div class="bg-en-100 p-2 rounded-xl shrink-0"><svg class="w-5 h-5 text-en-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3"/></svg></div>
-                            <div><strong class="text-sm text-en-600 block font-black">En ligne</strong><p class="text-xs text-slate-500">Ligne éditoriale santé, réseaux sociaux, écran dynamique en pharmacie (campagnes et affiches numériques), portails et liens partenaires.</p></div>
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-2xl p-4 flex items-start gap-3 shadow-sm card-hover">
-                            <div class="bg-eg-100 p-2 rounded-xl shrink-0"><svg class="w-5 h-5 text-eg-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg></div>
-                            <div><strong class="text-sm text-en-600 block font-black">Supports classiques</strong><p class="text-xs text-slate-500">Flyers thématiques par campagne, affichage vitrine et intérieur, présentoirs de sensibilisation en espace libre-service.</p></div>
-                        </div>
-                    </div>
-                </div>
-                <div>
-                    <h3 class="text-xl font-black text-en-600 mb-4 border-l-4 border-prev-500 pl-4">Partenariats &amp; Conventions</h3>
-                    <div class="space-y-2 text-sm">
-                        <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
-                            <div class="bg-prev-100 p-2 rounded-lg shrink-0"><svg class="w-4 h-4 text-prev-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 8h1v1H9V8zm4 0h1v1h-1V8zm-4 4h1v1H9v-1zm4 0h1v1h-1v-1z"/></svg></div>
-                            <span class="text-slate-700">Centre de dépistage des cancers (CRCDC Martinique)</span>
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
-                            <div class="bg-en-100 p-2 rounded-lg shrink-0"><svg class="w-4 h-4 text-en-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
-                            <span class="text-slate-700">Réseau SAPHYR 972 — sécurisation des patients à risque</span>
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
-                            <div class="bg-red-100 p-2 rounded-lg shrink-0"><svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg></div>
-                            <span class="text-slate-700">Association Française des Diabétiques</span>
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
-                            <div class="bg-pink-100 p-2 rounded-lg shrink-0"><svg class="w-4 h-4 text-pink-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"/></svg></div>
-                            <span class="text-slate-700">ASAD / Drépanocytose — Les Amazones</span>
-                        </div>
-                        <div class="bg-white border border-slate-200 rounded-xl px-4 py-3 flex items-center gap-3 shadow-sm">
-                            <div class="bg-eg-100 p-2 rounded-lg shrink-0"><svg class="w-4 h-4 text-eg-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg></div>
-                            <span class="text-slate-700">Acteurs de santé et associations du territoire</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
+    <h3 style="margin-top:46px;font-size:24px">Le déploiement en 30 jours</h3>
+    <div class="steps">
+      <div class="step"><b>Semaine 1</b><h4>Installer</h4><p>Audit, aménagement, installation ou intégration de la téléconsultation, paramétrage des codes.</p></div>
+      <div class="step"><b>Semaine 2</b><h4>Former</h4><p>Formation de l'équipe, créneaux, vitrine, phrases d'accroche au comptoir.</p></div>
+      <div class="step"><b>Semaine 3</b><h4>Lancer</h4><p>Premiers entretiens, vaccinations, TROD et téléconsultations accompagnées.</p></div>
+      <div class="step"><b>Semaine 4</b><h4>Piloter</h4><p>Point chiffré, contrôle des FSE, quiz de l'équipe, prochaine campagne.</p></div>
     </div>
+
+    <h3 style="margin-top:46px;font-size:24px">Vos livrables</h3>
+    <div class="livrables">
+      <div class="liv"><img src="livret-entretiens.jpg" alt="Livret Entretiens pharmaceutiques"><b>Livret Entretiens</b><span>36 pages · 8 fiches pratiques</span></div>
+      <div class="liv"><img src="livret-prevention.jpg" alt="Livret Prévention"><b>Livret Prévention</b><span>54 pages · 8 fiches et relais du territoire</span></div>
+      <div class="liv"><img src="livret-teleconsultation.jpg" alt="Livret Téléconsultation"><b>Livret Téléconsultation</b><span>41 pages · Medispot ONE et Medadom</span></div>
+      <div class="liv"><img src="site-patients-marigot.jpg" alt="Site patients"><b>Site patients</b><span>Aux couleurs de votre officine</span></div>
+    </div>
+  </div>
 </section>
 
-<!-- ═══════════ LEVIER DE CROISSANCE ═══════════ -->
-<section id="croissance" class="page-content">
-
-    <!-- Section header avec KPIs -->
-    <div class="bg-croiss-500 w-full px-4 sm:px-6 lg:px-8 py-14">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col lg:flex-row gap-8 items-center">
-                <div class="flex-1">
-                    <div class="text-xs uppercase tracking-widest text-croiss-100 mb-3 font-bold">Levier de Croissance · Pôle Santé</div>
-                    <h2 class="text-4xl md:text-5xl font-black uppercase text-white mb-3 leading-tight">Structurez votre pharmacie en un<br>modèle économique d'avenir</h2>
-                    <p class="text-white/80 text-lg font-bold">3 espaces · 3 sources de revenus complémentaires · 1 seul investissement</p>
-                </div>
-                <div class="grid grid-cols-3 gap-3 shrink-0 w-full lg:w-auto">
-                    <div class="bg-white/20 border border-white/30 rounded-2xl p-4 text-center">
-                        <div class="text-3xl font-black text-white">+200</div>
-                        <div class="text-xs text-white/70 mt-1">patients captés</div>
-                    </div>
-                    <div class="bg-white/20 border border-white/30 rounded-2xl p-4 text-center">
-                        <div class="text-3xl font-black text-white">+10%</div>
-                        <div class="text-xs text-white/70 mt-1">passages/mois</div>
-                    </div>
-                    <div class="bg-white/20 border border-white/30 rounded-2xl p-4 text-center">
-                        <div class="text-3xl font-black text-white">68,25€</div>
-                        <div class="text-xs text-white/70 mt-1">par bilan BPM</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+<!-- REFERENCE -->
+<section id="reference">
+  <div class="wrap ref">
+    <img src="prevention-animation.jpg" alt="Séance de prévention et de dépistage à la Pharmacie du Marigot, avec l'ARS Martinique">
+    <div>
+      <span class="eyebrow">Référence</span>
+      <h2>Premier Pôle Santé déployé : la Pharmacie du Marigot</h2>
+      <p class="lead">Au Marigot, en Martinique, la pharmacie a structuré ses trois espaces avec ElodiaTech.</p>
+      <ul>
+        <li>Livrets personnalisés pour l'équipe et quiz d'évaluation</li>
+        <li>Site d'information patients en ligne</li>
+        <li>Séances de prévention et de dépistage avec l'ARS Martinique</li>
+        <li>Espaces accessibles aux personnes à mobilité réduite</li>
+      </ul>
+      <a class="btn btn-o" href="https://elodiatech-spec.github.io/pole-sante-marigot/" target="_blank" rel="noopener">Voir le site patients de la pharmacie</a>
     </div>
-
-    <div class="bg-white py-14">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <!-- Diagnostic rapide -->
-            <div class="mb-12">
-                <div class="bg-slate-50 border border-slate-200 rounded-3xl p-7">
-                    <h3 class="text-xl font-black text-en-600 mb-5 flex items-center gap-2">
-                        <svg class="w-6 h-6 text-territ-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126zM12 15.75h.007v.008H12v-.008z"/></svg>
-                        Le modèle traditionnel atteint ses limites
-                    </h3>
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-5">
-                        <div class="bg-white border border-territ-100 rounded-2xl p-4 text-center shadow-sm">
-                            <div class="text-2xl font-black text-territ-500 mb-1">↓</div>
-                            <div class="text-xs text-slate-600 font-bold">Marges médicament en érosion</div>
-                        </div>
-                        <div class="bg-white border border-territ-100 rounded-2xl p-4 text-center shadow-sm">
-                            <div class="text-2xl font-black text-territ-500 mb-1">↑</div>
-                            <div class="text-xs text-slate-600 font-bold">Frais de personnel en hausse</div>
-                        </div>
-                        <div class="bg-white border border-territ-100 rounded-2xl p-4 text-center shadow-sm">
-                            <div class="text-2xl font-black text-territ-500 mb-1">⊘</div>
-                            <div class="text-xs text-slate-600 font-bold">Services rémunérés peu développés</div>
-                        </div>
-                        <div class="bg-white border border-territ-100 rounded-2xl p-4 text-center shadow-sm">
-                            <div class="text-2xl font-black text-territ-500 mb-1">⚡</div>
-                            <div class="text-xs text-slate-600 font-bold">Concurrence en pleine montée</div>
-                        </div>
-                    </div>
-                    <div class="bg-eg-50 border border-eg-200 rounded-2xl p-4 flex items-center gap-3">
-                        <svg class="w-6 h-6 text-eg-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-                        <p class="text-sm font-bold text-eg-800">Le Pôle Santé répond point par point à ces 4 défis en créant 3 nouvelles sources de revenus récurrents, rémunérées par l'Assurance Maladie.</p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- 3 Leviers redesignés -->
-            <div class="mb-12">
-                <p class="text-eg-500 font-bold italic text-xl text-center mb-2">Passez à l'action</p>
-                <h3 class="text-3xl font-black text-en-600 text-center mb-8 uppercase">3 Leviers de Transformation</h3>
-                <div class="space-y-6">
-
-                    <!-- Levier 1 -->
-                    <div class="rounded-3xl overflow-hidden shadow-md">
-                        <div class="bg-en-600 px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                            <div class="flex items-center gap-5">
-                                <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-white text-2xl font-black shrink-0">1</div>
-                                <div>
-                                    <p class="text-en-200 text-xs font-bold uppercase tracking-wide mb-0.5">Espace 1 · Certifié CE IIa</p>
-                                    <h4 class="text-white font-black text-xl">Télémédecine — Nouveaux Flux Patients</h4>
-                                </div>
-                            </div>
-                            <div class="text-center md:text-right shrink-0">
-                                <span class="text-4xl font-black text-eg-300">+200</span>
-                                <div class="text-xs text-white/60">patients captés / an</div>
-                            </div>
-                        </div>
-                        <div class="bg-en-50 px-8 py-6">
-                            <p class="text-slate-700 mb-5 text-base">La cabine Medispot ONE positionne votre officine comme le <strong>seul point de recours médical</strong> dans les zones sans médecin. Chaque consultation génère une ordonnance délivrée directement à votre comptoir — flux de patients garanti dès le premier jour.</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="bg-en-100 text-en-700 font-bold text-sm px-3 py-1.5 rounded-full">+10 % passages/mois</span>
-                                <span class="bg-en-100 text-en-700 font-bold text-sm px-3 py-1.5 rounded-full">Ordonnances haute valeur ajoutée</span>
-                                <span class="bg-eg-100 text-eg-700 font-bold text-sm px-3 py-1.5 rounded-full">Forfait équipement 1 225 € (1re année)</span>
-                                <span class="bg-white border border-en-200 text-en-700 font-bold text-sm px-3 py-1.5 rounded-full">Remboursé Sécurité Sociale</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Levier 2 -->
-                    <div class="rounded-3xl overflow-hidden shadow-md">
-                        <div class="bg-pharma-500 px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                            <div class="flex items-center gap-5">
-                                <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-white text-2xl font-black shrink-0">2</div>
-                                <div>
-                                    <p class="text-pharma-100 text-xs font-bold uppercase tracking-wide mb-0.5">Espace 2 · Actes rémunérés AM</p>
-                                    <h4 class="text-white font-black text-xl">Entretiens Pharmaceutiques — Revenus Récurrents</h4>
-                                </div>
-                            </div>
-                            <div class="text-center md:text-right shrink-0">
-                                <span class="text-4xl font-black text-eg-300">68,25 €</span>
-                                <div class="text-xs text-white/60">par bilan BPM</div>
-                            </div>
-                        </div>
-                        <div class="bg-pharma-50 px-8 py-6">
-                            <p class="text-slate-700 mb-5 text-base">Les patients chroniques (65+, ALD, polymédiqués) sont votre <strong>patientèle la plus fidèle et la plus rentable</strong>. Le BPM et les entretiens structurés créent une relation de confiance irremplaçable, avec des revenus directs et récurrents versés par l'Assurance Maladie.</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="bg-pharma-100 text-pharma-700 font-bold text-sm px-3 py-1.5 rounded-full">BPM : 68,25 € / patient (année 1)</span>
-                                <span class="bg-pharma-100 text-pharma-700 font-bold text-sm px-3 py-1.5 rounded-full">+20 % fidélité chroniques</span>
-                                <span class="bg-pharma-100 text-pharma-700 font-bold text-sm px-3 py-1.5 rounded-full">Asthme · AVK · Observance</span>
-                                <span class="bg-white border border-pharma-200 text-pharma-700 font-bold text-sm px-3 py-1.5 rounded-full">Rémunéré Assurance Maladie</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Levier 3 -->
-                    <div class="rounded-3xl overflow-hidden shadow-md">
-                        <div class="bg-prev-500 px-8 py-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-                            <div class="flex items-center gap-5">
-                                <div class="w-14 h-14 bg-white/20 rounded-2xl flex items-center justify-center text-white text-2xl font-black shrink-0">3</div>
-                                <div>
-                                    <p class="text-prev-100 text-xs font-bold uppercase tracking-wide mb-0.5">Espace 3 · Tous publics</p>
-                                    <h4 class="text-white font-black text-xl">Prévention &amp; Dépistage — Flux &amp; Visibilité</h4>
-                                </div>
-                            </div>
-                            <div class="text-center md:text-right shrink-0">
-                                <span class="text-4xl font-black text-eg-300">#1</span>
-                                <div class="text-xs text-white/60">acteur santé publique</div>
-                            </div>
-                        </div>
-                        <div class="bg-prev-50 px-8 py-6">
-                            <p class="text-slate-700 mb-5 text-base">Les actions de dépistage et de prévention génèrent des <strong>flux familiaux réguliers</strong>, renforcent votre visibilité locale et ancrent l'officine dans les réseaux institutionnels — avec des actes directement rémunérés (vaccination, TROD).</p>
-                            <div class="flex flex-wrap gap-2">
-                                <span class="bg-prev-100 text-prev-700 font-bold text-sm px-3 py-1.5 rounded-full">Vaccination : acte AM</span>
-                                <span class="bg-prev-100 text-prev-700 font-bold text-sm px-3 py-1.5 rounded-full">TROD remboursé</span>
-                                <span class="bg-prev-100 text-prev-700 font-bold text-sm px-3 py-1.5 rounded-full">Partenariats institutionnels</span>
-                                <span class="bg-white border border-prev-200 text-prev-700 font-bold text-sm px-3 py-1.5 rounded-full">Dépistages organisés</span>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-
-            <!-- KPI dashboard — dark band -->
-            <div class="section-dark rounded-3xl p-10 text-white">
-                <p class="text-eg-400 font-bold italic text-center mb-1 text-lg">Estimations pour l'année 1, selon l'organisation de l'officine</p>
-                <h3 class="text-3xl font-black uppercase text-white mb-8 text-center">Synthèse des Leviers de Croissance</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
-                    <div class="bg-white/10 border border-white/20 rounded-3xl p-7 text-center">
-                        <div class="text-5xl font-black text-eg-400 mb-2">+200</div>
-                        <div class="text-base text-white/80 font-bold mb-1">Nouveaux patients captés</div>
-                        <div class="text-xs text-white/50">grâce à la téléconsultation</div>
-                    </div>
-                    <div class="bg-white/10 border border-white/20 rounded-3xl p-7 text-center">
-                        <div class="text-5xl font-black text-eg-400 mb-2">+10 %</div>
-                        <div class="text-base text-white/80 font-bold mb-1">Passages mensuels</div>
-                        <div class="text-xs text-white/50">générés par la cabine Medispot ONE</div>
-                    </div>
-                    <div class="bg-white/10 border border-white/20 rounded-3xl p-7 text-center">
-                        <div class="text-5xl font-black text-eg-400 mb-2">+20 %</div>
-                        <div class="text-base text-white/80 font-bold mb-1">Fidélité chroniques</div>
-                        <div class="text-xs text-white/50">via les entretiens pharmaceutiques</div>
-                    </div>
-                </div>
-                <div class="bg-eg-500/20 border border-eg-400/30 rounded-2xl p-6 text-center">
-                    <p class="text-white/80 text-base mb-2">L'intégration de ces services avancés ne rend pas l'officine simplement <em>meilleure</em> —</p>
-                    <p class="text-white font-black text-2xl">elle la rend <span class="text-eg-400">indispensable</span>.</p>
-                </div>
-            </div>
-        </div>
-    </div>
+  </div>
 </section>
 
-<!-- ═══════════ CONTEXTE TERRITORIAL ═══════════ -->
-<section id="territoire" class="page-content">
-
-    <!-- Section header -->
-    <div class="bg-territ-500 w-full px-4 sm:px-6 lg:px-8 py-12">
-        <div class="max-w-7xl mx-auto">
-            <h2 class="text-4xl font-black uppercase text-white mb-2">Contexte Territorial — Nord Atlantique · Martinique</h2>
-            <p class="text-white/75 text-lg italic font-bold">Un désert médical critique, une demande de soins de proximité massive.</p>
-        </div>
-    </div>
-
-    <!-- Intro opportunité -->
-    <div class="bg-en-50 border-b border-en-100 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <p class="text-en-700 text-2xl font-black text-center max-w-3xl mx-auto leading-relaxed uppercase tracking-wide">PÔLE SANTÉ UNE RÉPONSE INDISPENSABLE</p>
-        </div>
-    </div>
-
-    <div class="bg-white py-12">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-            <!-- 4 défis = 4 opportunités -->
-            <div class="mb-14">
-                <p class="text-eg-500 font-bold italic text-center mb-1">Chaque difficulté est un marché</p>
-                <h3 class="text-2xl font-black text-en-600 text-center mb-8">4 réalités du territoire · 4 opportunités pour votre officine</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-
-                    <div class="rounded-3xl overflow-hidden shadow-sm border border-slate-100 flex">
-                        <div class="w-2 bg-territ-500 shrink-0"></div>
-                        <div class="p-6 flex-1">
-                            <div class="flex items-start justify-between mb-3">
-                                <div>
-                                    <p class="text-xs font-black text-territ-600 uppercase tracking-wide mb-1">Réalité</p>
-                                    <h4 class="font-black text-slate-900 text-base">Désert médical réel</h4>
-                                </div>
-                                <span class="text-3xl font-black text-eg-500 leading-none ml-4">+200</span>
-                            </div>
-                            <p class="text-sm text-slate-600 mb-3">Des communes sans médecin, des délais d'attente supérieurs à 30 jours, des actifs qui renoncent aux soins faute de disponibilité.</p>
-                            <div class="bg-eg-50 border border-eg-200 rounded-2xl px-4 py-2 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-eg-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-                                <p class="text-xs font-black text-eg-700">La téléconsultation Medispot ONE répond à ce vide — +200 nouveaux patients captés estimés dès la 1ère année</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="rounded-3xl overflow-hidden shadow-sm border border-slate-100 flex">
-                        <div class="w-2 bg-warning-500 shrink-0"></div>
-                        <div class="p-6 flex-1">
-                            <div class="flex items-start justify-between mb-3">
-                                <div>
-                                    <p class="text-xs font-black text-warning-600 uppercase tracking-wide mb-1">Réalité</p>
-                                    <h4 class="font-black text-slate-900 text-base">Population âgée &amp; chronique</h4>
-                                </div>
-                                <span class="text-3xl font-black text-eg-500 leading-none ml-4">57 %</span>
-                            </div>
-                            <p class="text-sm text-slate-600 mb-3">57 % de la population a plus de 45 ans. HTA à 35 %, diabète à 14 %, polymédication généralisée. Une patientèle chronique, fidèle et dont les besoins augmentent chaque année.</p>
-                            <div class="bg-eg-50 border border-eg-200 rounded-2xl px-4 py-2 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-eg-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-                                <p class="text-xs font-black text-eg-700">Les entretiens pharmaceutiques transforment ces patients en revenus récurrents — BPM : 68,25 € par patient la 1re année (DROM)</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="rounded-3xl overflow-hidden shadow-sm border border-slate-100 flex">
-                        <div class="w-2 bg-en-600 shrink-0"></div>
-                        <div class="p-6 flex-1">
-                            <div class="flex items-start justify-between mb-3">
-                                <div>
-                                    <p class="text-xs font-black text-en-600 uppercase tracking-wide mb-1">Réalité</p>
-                                    <h4 class="font-black text-slate-900 text-base">Fracture numérique &amp; précarité</h4>
-                                </div>
-                                <span class="text-3xl font-black text-eg-500 leading-none ml-4">~40 %</span>
-                            </div>
-                            <p class="text-sm text-slate-600 mb-3">Près de 40 % des aînés sont exclus du numérique. Taux de chômage élevé, revenus contraints — la pharmacie reste le seul point de contact santé accessible à tous.</p>
-                            <div class="bg-eg-50 border border-eg-200 rounded-2xl px-4 py-2 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-eg-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-                                <p class="text-xs font-black text-eg-700">Le Pôle Santé positionne votre officine comme le hub santé irremplaçable de votre commune</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="rounded-3xl overflow-hidden shadow-sm border border-slate-100 flex">
-                        <div class="w-2 bg-prev-500 shrink-0"></div>
-                        <div class="p-6 flex-1">
-                            <div class="flex items-start justify-between mb-3">
-                                <div>
-                                    <p class="text-xs font-black text-prev-600 uppercase tracking-wide mb-1">Réalité</p>
-                                    <h4 class="font-black text-slate-900 text-base">Dépistages sous-réalisés</h4>
-                                </div>
-                                <span class="text-3xl font-black text-eg-500 leading-none ml-4">–30 %</span>
-                            </div>
-                            <p class="text-sm text-slate-600 mb-3">Participation au dépistage colorectal 20–25 % vs 34 % national. Col de l'utérus : incidence plus élevée qu'en métropole. Un potentiel d'actions massif, attendu par les partenaires institutionnels.</p>
-                            <div class="bg-eg-50 border border-eg-200 rounded-2xl px-4 py-2 flex items-center gap-2">
-                                <svg class="w-4 h-4 text-eg-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
-                                <p class="text-xs font-black text-eg-700">L'espace Prévention capte des flux familiaux, renforce les conventions et ancre l'officine dans les réseaux institutionnels</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bande conclusion -->
-            <div class="section-dark rounded-3xl p-8 text-white text-center">
-                <p class="text-eg-300 font-bold text-sm uppercase tracking-widest mb-4">BESOINS → OPPORTUNITÉS</p>
-                <h3 class="text-2xl font-black text-white max-w-2xl mx-auto">Prenez une longueur d'avance : transformez votre pharmacie en hub santé et devenez la <span class="text-eg-400">référence incontournable</span> de votre territoire.</h3>
-            </div>
-
-        </div>
-    </div>
+<!-- FAQ -->
+<section class="alt faq" id="faq">
+  <div class="wrap" style="max-width:860px">
+    <span class="eyebrow">Questions fréquentes</span>
+    <h2 style="margin-bottom:26px">Vos questions avant de vous lancer</h2>
+    <details><summary>J'ai déjà Medadom (ou une autre solution). Le Pôle Santé m'intéresse-t-il ?</summary><p>Oui : c'est la formule Connect, à 2 999 € TTC. Nous conservons votre solution et l'intégrons au parcours du Pôle Santé (signalétique, local, accompagnement), et vous bénéficiez de l'ensemble des espaces 2 et 3. Vérifiez simplement que votre contrat permet l'aménagement prévu.</p></details>
+    <details><summary>Quelle plateforme de téléconsultation utiliser ? Y a-t-il un abonnement ?</summary><p>Le Medispot ONE est compatible avec la plateforme de votre choix. L'abonnement à la plateforme n'est pas inclus dans l'offre. Pour que les téléconsultations soient remboursées, la plateforme doit être une société de téléconsultation agréée par le ministère de la Santé.</p></details>
+    <details><summary>Est-ce conforme à la convention pharmaceutique ?</summary><p>Oui. Tous les actes présentés sont prévus par la convention nationale des pharmaciens et ses avenants, ou par les arrêtés en vigueur. Nos livrets citent leurs sources officielles (ameli.fr, Ordre des pharmaciens, HAS, ARS) et sont mis à jour à chaque évolution.</p></details>
+    <details><summary>Combien de temps faut-il à mon équipe ?</summary><p>Le déploiement se fait en 30 jours. La formation est organisée par espace, en sessions courtes compatibles avec l'activité de l'officine. Les livrets et les quiz permettent ensuite à chacun de progresser à son rythme.</p></details>
+    <details><summary>Les montants du simulateur sont-ils garantis ?</summary><p>Non. Les tarifs sont officiels, mais les honoraires dépendent de votre activité réelle : repérage au comptoir, créneaux, organisation. C'est précisément ce que l'accompagnement travaille avec votre équipe.</p></details>
+    <details><summary>Qui est ElodiaTech ?</summary><p>ElodiaTech, ingénierie médicale, est basée à Saint-Joseph, en Martinique. Elle accompagne les professionnels et structures de santé des outre-mer : création de structures, projets de santé, financement, outils numériques et facturation. Interlocuteur unique sur place, SAV local.</p></details>
+  </div>
 </section>
 
-<!-- ═══════════ SIMULATEUR DE GAINS ═══════════ -->
-<section id="simulateur" class="page-content">
-    <div class="w-full px-4 sm:px-6 lg:px-8 py-12" style="background:linear-gradient(135deg,#1a3570 0%,#3060c0 100%)">
-        <div class="max-w-7xl mx-auto text-white">
-            <div class="text-xs uppercase tracking-widest text-eg-200 mb-3 font-bold">Simulateur · Pôle Santé</div>
-            <h2 class="text-4xl md:text-5xl font-black uppercase mb-3 leading-tight">Simulez les honoraires<br>de votre Pôle Santé</h2>
-            <p class="text-white/80 text-lg max-w-3xl">Ajustez vos volumes : le simulateur calcule les honoraires pris en charge par l'Assurance Maladie, tarifs Martinique (DROM), et le délai de retour sur votre investissement.</p>
-        </div>
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Réservez votre audit offert</h2>
+    <p class="lead">Nous venons à l'officine, étudions votre espace et votre patientèle, et vous remettons une proposition chiffrée. Réponse sous 48 h.</p>
+    <div class="cta-row">
+      <a class="btn btn-w" href="mailto:frederic.arnobe@elodiatech.fr?subject=Audit%20P%C3%B4le%20Sant%C3%A9%20offert&body=Bonjour%2C%0A%0AJe%20souhaite%20r%C3%A9server%20l'audit%20offert%20du%20P%C3%B4le%20Sant%C3%A9.%0A%0APharmacie%20%3A%0ACommune%20%3A%0AT%C3%A9l%C3%A9phone%20%3A%0AD%C3%A9j%C3%A0%20%C3%A9quip%C3%A9%20en%20t%C3%A9l%C3%A9consultation%20(oui%2Fnon%2C%20laquelle)%20%3A%0A">Écrire pour réserver</a>
+      <a class="btn btn-v" href="https://wa.me/596696412255?text=Bonjour%2C%20je%20souhaite%20r%C3%A9server%20l'audit%20offert%20du%20P%C3%B4le%20Sant%C3%A9." target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-w" href="tel:+596696412255">0696 41 22 55</a>
     </div>
-
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <!-- Colonne saisies -->
-        <div class="lg:col-span-2 space-y-6">
-
-            <!-- Formule -->
-            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
-                <h3 class="text-xl font-black text-en-600 mb-4">1. Votre formule</h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    <label class="sim-choice flex gap-3 items-start border-2 rounded-2xl p-4 cursor-pointer">
-                        <input type="radio" name="formule" value="complete" checked class="mt-1 accent-[#7dc23f]">
-                        <span><b class="text-en-700">Formule Complète · 4 999 € TTC</b><br><span class="text-sm text-slate-500">Officine sans téléconsultation : Medispot ONE fourni et installé</span></span>
-                    </label>
-                    <label class="sim-choice flex gap-3 items-start border-2 rounded-2xl p-4 cursor-pointer">
-                        <input type="radio" name="formule" value="connect" class="mt-1 accent-[#7dc23f]">
-                        <span><b class="text-en-700">Formule Connect · 2 999 € TTC</b><br><span class="text-sm text-slate-500">Déjà équipé (Medadom ou autre) : solution conservée</span></span>
-                    </label>
-                </div>
-                <div class="mt-4 flex flex-col gap-2 text-sm">
-                    <label id="opt-ecran-wrap" class="flex items-center gap-2"><input type="checkbox" id="opt-ecran" class="accent-[#7dc23f]"> Option écran pour le Medispot ONE (+ 690 € TTC)</label>
-                    <label id="opt-forfait-wrap" class="hidden items-center gap-2"><input type="checkbox" id="opt-forfait" class="accent-[#7dc23f]"> Mon officine n'a jamais perçu le forfait équipement téléconsultation de la 1re année</label>
-                </div>
-            </div>
-
-            <!-- Téléconsultation -->
-            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
-                <h3 class="text-xl font-black text-en-600 mb-1">2. Téléconsultation assistée</h3>
-                <p class="text-sm text-slate-500 mb-4">Forfait assistance : 25 € par tranche de 5 téléconsultations dans l'année, plafonné à 750 €. Forfait équipement : 1 225 € la 1re année.</p>
-                <div class="flex items-center gap-4">
-                    <input type="range" id="tlc" min="0" max="40" value="12" class="flex-1 accent-[#1a3570]">
-                    <span class="w-48 text-right"><b id="tlc-v" class="text-2xl text-en-700">12</b> <span class="text-sm">téléconsultations / mois</span></span>
-                </div>
-            </div>
-
-            <!-- Entretiens -->
-            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
-                <h3 class="text-xl font-black text-en-600 mb-1">3. Entretiens pharmaceutiques</h3>
-                <p class="text-sm text-slate-500 mb-4">Nombre de patients accompagnés par an. Tarifs DROM de la 1re année, paiement à l'acte.</p>
-                <div id="lst-entretiens" class="divide-y divide-slate-100"></div>
-            </div>
-
-            <!-- Prévention -->
-            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
-                <h3 class="text-xl font-black text-en-600 mb-1">4. Prévention, dépistage, vaccination</h3>
-                <p class="text-sm text-slate-500 mb-4">Nombre d'actes par an. Tarifs DROM, hors produit (vaccin, antibiotique) facturé à part.</p>
-                <div id="lst-prevention" class="divide-y divide-slate-100"></div>
-            </div>
-        </div>
-
-        <!-- Colonne résultats -->
-        <div class="lg:col-span-1">
-            <div class="lg:sticky lg:top-24 space-y-4">
-                <div class="rounded-3xl p-6 text-white" style="background:#1a3570">
-                    <p class="text-xs uppercase tracking-widest text-eg-200 font-bold mb-2">Honoraires de la 1re année</p>
-                    <p id="r-total" class="text-5xl font-black text-eg-400 leading-none">0 €</p>
-                    <div class="mt-5 space-y-3 text-sm">
-                        <div><div class="flex justify-between"><span>Téléconsultation</span><b id="r-tlc">0 €</b></div><div class="h-2 bg-white/15 rounded-full mt-1"><div id="b-tlc" class="h-2 rounded-full bg-eb-500" style="width:0"></div></div></div>
-                        <div><div class="flex justify-between"><span>Entretiens</span><b id="r-ent">0 €</b></div><div class="h-2 bg-white/15 rounded-full mt-1"><div id="b-ent" class="h-2 rounded-full bg-pharma-500" style="width:0"></div></div></div>
-                        <div><div class="flex justify-between"><span>Prévention</span><b id="r-prev">0 €</b></div><div class="h-2 bg-white/15 rounded-full mt-1"><div id="b-prev" class="h-2 rounded-full bg-eg-500" style="width:0"></div></div></div>
-                    </div>
-                </div>
-                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-3 text-sm">
-                    <div class="flex justify-between"><span>Investissement Pôle Santé</span><b id="r-inv" class="text-en-700">0 €</b></div>
-                    <div class="flex justify-between"><span>Solde de la 1re année</span><b id="r-solde" class="text-en-700">0 €</b></div>
-                    <div class="flex justify-between"><span>Honoraires les années suivantes</span><b id="r-an2" class="text-en-700">0 €</b></div>
-                    <div class="rounded-2xl bg-eg-50 border border-eg-200 p-4 text-center mt-2">
-                        <p class="text-xs uppercase tracking-widest text-eg-700 font-bold">Retour sur investissement</p>
-                        <p id="r-roi" class="text-3xl font-black text-eg-700 mt-1">–</p>
-                    </div>
-                </div>
-                <p class="text-xs text-slate-500 leading-relaxed">Simulation indicative : honoraires bruts versés par l'Assurance Maladie, hors marge sur les produits délivrés et hors activité induite. Les volumes sont vos hypothèses ; aucun résultat n'est garanti. Tarifs : ameli.fr (téléconsultation, mai 2026), FSPF (honoraires DROM, janvier 2025), convention pharmaceutique et avenant n° 1 (paiement à l'acte depuis le 8 janvier 2025). Les années suivantes : séquences de suivi à 31,50 € pour les patients accompagnés, mêmes volumes pour les autres actes.</p>
-                <a href="https://elodiatech.com/contact" target="_blank" rel="noopener" class="btn-primary w-full text-center">Recevoir une étude personnalisée</a>
-            </div>
-        </div>
-    </div>
+    <p style="margin-top:20px;color:#e2e8f0;font-size:15px">Frédéric ARNOBE · ElodiaTech · frederic.arnobe@elodiatech.fr</p>
+  </div>
 </section>
+
+<footer>
+  <div class="wrap">
+    <img src="logo-elodiatech.png" alt="ElodiaTech" style="height:46px;background:#fff;border-radius:10px;padding:4px 8px">
+    <div>ElodiaTech · Espace Cartésia, Belle Étoile Nord, 97212 Saint-Joseph, Martinique · <a href="https://elodiatech.com/" target="_blank" rel="noopener">Mentions légales et confidentialité sur elodiatech.com</a></div>
+    <div>© 2026 ElodiaTech · Pôle Santé – Concept Care</div>
+  </div>
+</footer>
+
+<a class="btn btn-v mcta" href="#contact">Réserver mon audit offert</a>
+
 <script>
 (function(){
-  const ENT=[["avk","Anticoagulants AVK","année 1 : 52,50 € · suivi : 31,50 €/an",52.5,31.5,10],
-             ["aod","Anticoagulants oraux directs","année 1 : 52,50 € · suivi : 31,50 €/an",52.5,31.5,10],
-             ["ast","Asthme","année 1 : 52,50 € · suivi : 31,50 €/an",52.5,31.5,10],
-             ["acl","Anticancéreux oraux au long cours","année 1 : 63 € · suivi : 31,50 €/an",63,31.5,5],
-             ["aca","Autres anticancéreux oraux","année 1 : 84 € · suivi : 31,50 €/an",84,31.5,0],
-             ["bpm","Bilan partagé de médication","année 1 : 68,25 € · suivi : 31,50 €/an",68.25,31.5,15],
-             ["efe","Femme enceinte","5,25 € par entretien",5.25,5.25,20],
-             ["epa","Antalgiques opioïdes de palier II","5,25 € par entretien",5.25,5.25,40],
-             ["rdp","Mon Bilan Prévention","31,50 € par bilan, pris en charge à 100 %",31.5,31.5,50]];
-  const PRE=[["inj","Vaccinations : injection","7,88 € par injection",7.88,250],
-             ["vpr","Vaccinations : prescription + injection","10,08 € par acte",10.08,60],
-             ["ap","TROD angine avec antibiotique","15,75 € par test",15.75,30],
-             ["an","TROD angine sans antibiotique","10,50 € par test",10.5,40],
-             ["cp","TROD cystite avec antibiotique","15,75 € par test",15.75,30],
-             ["cn","TROD cystite sans antibiotique","10,50 € par test",10.5,10],
-             ["kit","Kits de dépistage colorectal remis","3 € par kit",3,60]];
+  const ENT=[["avk","Anticoagulants AVK","1re année 52,50 € · suivi 31,50 €/an",52.5,31.5,10],
+    ["aod","Anticoagulants oraux directs","1re année 52,50 € · suivi 31,50 €/an",52.5,31.5,10],
+    ["ast","Asthme","1re année 52,50 € · suivi 31,50 €/an",52.5,31.5,8],
+    ["acl","Anticancéreux oraux au long cours","1re année 63 € · suivi 31,50 €/an",63,31.5,3],
+    ["aca","Autres anticancéreux oraux","1re année 84 € · suivi 31,50 €/an",84,31.5,0],
+    ["bpm","Bilan partagé de médication","1re année 68,25 € · suivi 31,50 €/an",68.25,31.5,10],
+    ["efe","Femme enceinte","5,25 € par entretien",5.25,5.25,15],
+    ["epa","Antalgiques opioïdes de palier II","5,25 € par entretien",5.25,5.25,30],
+    ["rdp","Mon Bilan Prévention","31,50 €, pris en charge à 100 %",31.5,31.5,30]];
+  const PRE=[["inj","Vaccination : injection","7,88 €",7.88,200],
+    ["vpr","Vaccination : prescription + injection","10,08 €",10.08,50],
+    ["ap","TROD angine avec antibiotique","15,75 €",15.75,25],
+    ["an","TROD angine sans antibiotique","10,50 €",10.5,30],
+    ["cp","TROD cystite avec antibiotique","15,75 €",15.75,25],
+    ["cn","TROD cystite sans antibiotique","10,50 €",10.5,10],
+    ["kit","Kit de dépistage colorectal remis","3 € (métropole)",3,50]];
   const eur=v=>Math.round(v).toLocaleString('fr-FR')+' €';
   const st={};
-  function row(id,label,detail,def){
-    st[id]=def;
-    return `<div class="flex items-center justify-between gap-3 py-3"><div><p class="font-bold text-en-700 text-sm">${label}</p><p class="text-xs text-slate-500">${detail}</p></div>
-      <div class="flex items-center gap-2 shrink-0"><button type="button" data-k="${id}" data-d="-1" class="sim-b w-8 h-8 rounded-full border-2 border-eg-500 text-eg-600 font-black">−</button>
-      <input data-k="${id}" type="number" min="0" value="${def}" class="sim-i w-16 text-center border border-slate-300 rounded-lg py-1 font-bold">
-      <button type="button" data-k="${id}" data-d="1" class="sim-b w-8 h-8 rounded-full bg-eg-500 text-white font-black">+</button></div></div>`;
-  }
-  document.getElementById('lst-entretiens').innerHTML=ENT.map(e=>row(e[0],e[1],e[2],e[5])).join('');
-  document.getElementById('lst-prevention').innerHTML=PRE.map(e=>row(e[0],e[1],e[2],e[4])).join('');
-  const $=id=>document.getElementById(id);
+  const row=(id,l,d,v)=>{st[id]=v;return `<div class="row"><p>${l}<small>${d}</small></p><div class="ctr"><button type="button" data-k="${id}" data-d="-1" aria-label="moins">−</button><input type="number" min="0" data-k="${id}" value="${v}" aria-label="${l}"><button type="button" class="p" data-k="${id}" data-d="1" aria-label="plus">+</button></div></div>`};
+  document.getElementById('l-ent').innerHTML=ENT.map(e=>row(e[0],e[1],e[2],e[5])).join('');
+  document.getElementById('l-pre').innerHTML=PRE.map(e=>row(e[0],e[1],e[2],e[4])).join('');
+  const $=i=>document.getElementById(i);
   function calc(){
     const connect=document.querySelector('input[name=formule]:checked').value==='connect';
-    $('opt-ecran-wrap').style.display=connect?'none':'flex';
-    $('opt-forfait-wrap').style.display=connect?'flex':'none';
-    document.querySelectorAll('.sim-choice').forEach(l=>{const on=l.querySelector('input').checked;l.style.borderColor=on?'#7dc23f':'#e2e8f0';l.style.background=on?'#f2fae6':'#fff';});
+    $('w-ecran').style.display=connect?'none':'flex'; $('w-forf').style.display=connect?'flex':'none';
+    document.querySelectorAll('.choice').forEach(c=>c.classList.toggle('on',c.querySelector('input').checked));
     const n=+$('tlc').value; $('tlc-v').textContent=n;
-    const assist=Math.min(750,Math.ceil(n*12/5)*25);
-    const equip=(!connect||$('opt-forfait').checked)?1225:0;
-    const tlc1=assist+equip, tlc2=assist;
-    let ent1=0,ent2=0; ENT.forEach(e=>{ent1+=st[e[0]]*e[3]; ent2+=st[e[0]]*e[4];});
-    let prev=0; PRE.forEach(e=>{prev+=st[e[0]]*e[3];});
-    const tot=tlc1+ent1+prev, an2=tlc2+ent2+prev;
-    const inv=connect?2999:(4999+($('opt-ecran').checked?690:0));
-    $('r-total').textContent=eur(tot); $('r-tlc').textContent=eur(tlc1); $('r-ent').textContent=eur(ent1); $('r-prev').textContent=eur(prev);
-    const mx=Math.max(tlc1,ent1,prev,1);
-    $('b-tlc').style.width=(100*tlc1/mx)+'%'; $('b-ent').style.width=(100*ent1/mx)+'%'; $('b-prev').style.width=(100*prev/mx)+'%';
-    $('r-inv').textContent=eur(inv); $('r-solde').textContent=(tot-inv>=0?'+ ':'− ')+eur(Math.abs(tot-inv)); $('r-an2').textContent=eur(an2)+' / an';
-    $('r-roi').textContent= tot>0 ? (Math.ceil(inv/(tot/12))<=24 ? Math.ceil(inv/(tot/12))+' mois' : 'plus de 24 mois') : '–';
+    const assist=Math.min(750,Math.ceil(n*12/5)*25), equip=(!connect||$('o-forf').checked)?1225:0;
+    let e1=0,e2=0,p=0; ENT.forEach(e=>{e1+=st[e[0]]*e[3];e2+=st[e[0]]*e[4]}); PRE.forEach(e=>p+=st[e[0]]*e[3]);
+    const t1=assist+equip, tot=t1+e1+p, an2=assist+e2+p, inv=connect?2999:4999+($('o-ecran').checked?690:0);
+    $('r-tot').textContent=eur(tot); $('r-tlc').textContent=eur(t1); $('r-ent').textContent=eur(e1); $('r-pre').textContent=eur(p);
+    const mx=Math.max(t1,e1,p,1); $('b-tlc').style.width=100*t1/mx+'%'; $('b-ent').style.width=100*e1/mx+'%'; $('b-pre').style.width=100*p/mx+'%';
+    $('r-inv').textContent=eur(inv); $('r-sol').textContent=(tot>=inv?'+ ':'− ')+eur(Math.abs(tot-inv)); $('r-an2').textContent=eur(an2)+' / an';
+    const m=tot>0?Math.ceil(inv/(tot/12)):0; $('r-roi').textContent=tot<=0?'–':(m<=24?m+' mois':'plus de 24 mois');
   }
-  document.querySelectorAll('.sim-b').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;st[k]=Math.max(0,st[k]+(+b.dataset.d));document.querySelector('.sim-i[data-k="'+k+'"]').value=st[k];calc();}));
-  document.querySelectorAll('.sim-i').forEach(i=>i.addEventListener('input',()=>{st[i.dataset.k]=Math.max(0,parseInt(i.value)||0);calc();}));
-  document.querySelectorAll('input[name=formule],#opt-ecran,#opt-forfait,#tlc').forEach(x=>{x.addEventListener('input',calc);x.addEventListener('change',calc);});
+  document.querySelectorAll('.ctr button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;st[k]=Math.max(0,st[k]+(+b.dataset.d));document.querySelector('.ctr input[data-k="'+k+'"]').value=st[k];calc()}));
+  document.querySelectorAll('.ctr input').forEach(i=>i.addEventListener('input',()=>{st[i.dataset.k]=Math.max(0,parseInt(i.value)||0);calc()}));
+  document.querySelectorAll('input[name=formule],#o-ecran,#o-forf,#tlc').forEach(x=>{x.addEventListener('input',calc);x.addEventListener('change',calc)});
   calc();
 })();
 </script>
-
-</main>
-
-<!-- ═══════════ OFFRE COMMERCIALE ═══════════ -->
-<section style="background: linear-gradient(135deg, #7dc23f 0%, #1a3570 100%);" class="text-white">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-
-        <!-- En-tête offre -->
-        <div class="text-center mb-8">
-            <span class="bg-white/20 text-white text-xs font-black px-4 py-1.5 rounded-full uppercase tracking-widest">Offre Pôle Santé · Concept Care</span>
-            <h2 class="text-3xl md:text-4xl font-black uppercase mt-5 mb-3 leading-tight">Notre offre d'accompagnement</h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-3xl mx-auto my-6 text-left">
-                <div class="bg-white text-slate-700 rounded-3xl p-6 shadow-xl">
-                    <span class="text-xs font-black uppercase tracking-widest text-en-600">Formule Complète</span>
-                    <p class="text-4xl font-black text-en-700 mt-1">4 999 € <span class="text-base font-bold text-slate-500">TTC</span></p>
-                    <p class="text-sm mt-2">Officine sans téléconsultation : Medispot ONE fourni, installé et garanti 2 ans (option écran : + 690 €), espaces 2 et 3 complets.</p>
-                </div>
-                <div class="bg-white text-slate-700 rounded-3xl p-6 shadow-xl border-4 border-eg-400">
-                    <span class="text-xs font-black uppercase tracking-widest text-eg-600">Formule Connect · − 2 000 €</span>
-                    <p class="text-4xl font-black text-en-700 mt-1">2 999 € <span class="text-base font-bold text-slate-500">TTC</span></p>
-                    <p class="text-sm mt-2">Officine déjà équipée (Medadom ou autre) : votre solution est conservée et intégrée au parcours, formation de l'équipe, espaces 2 et 3 complets.</p>
-                </div>
-            </div>
-            <button onclick="showPage('simulateur')" class="bg-white text-en-700 font-black px-6 py-3 rounded-full hover:bg-eg-50 transition-colors mb-6">Simuler les honoraires de mon officine →</button>
-            <p class="text-white/80 max-w-2xl mx-auto text-base">
-                <img src="logo-elodiatech.png" alt="Elodia Tech" class="h-5 w-auto brightness-0 invert inline-block align-middle mr-1">
-                — De l'audit à la mise en service complète, formation de votre équipe comprise.
-            </p>
-        </div>
-
-        <!-- 4 piliers de l'offre -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-            <div class="bg-white/15 border border-white/25 rounded-3xl p-5 text-center">
-                <div class="w-11 h-11 mx-auto mb-3 bg-white/20 rounded-2xl flex items-center justify-center">
-                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg>
-                </div>
-                <h4 class="text-white font-bold text-sm uppercase tracking-wide mb-1">Audit & diagnostic</h4>
-                <p class="text-white/70 text-xs">Étude d'implantation personnalisée, analyse de votre patientèle et de votre espace disponible. Offert.</p>
-            </div>
-            <div class="bg-white/15 border border-white/25 rounded-3xl p-5 text-center">
-                <div class="w-11 h-11 mx-auto mb-3 bg-white/20 rounded-2xl flex items-center justify-center">
-                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085m-1.745 1.437L5.909 7.5H4.5L2.25 3.75l1.5-1.5L7.5 4.5v1.409l4.26 4.26m-1.745 1.437l1.745-1.437m6.615 8.206L15.75 15.75M4.867 19.125h.008v.008h-.008v-.008z"/></svg>
-                </div>
-                <h4 class="text-white font-bold text-sm uppercase tracking-wide mb-1">Installation clé en main</h4>
-                <p class="text-white/70 text-xs">Formule Complète : livraison et mise en service du Medispot ONE. Formule Connect : intégration de votre solution existante au parcours du Pôle Santé.</p>
-            </div>
-            <div class="bg-white/15 border border-white/25 rounded-3xl p-5 text-center">
-                <div class="w-11 h-11 mx-auto mb-3 bg-white/20 rounded-2xl flex items-center justify-center">
-                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.436 60.436 0 00-.491 6.347A48.627 48.627 0 0112 20.904a48.627 48.627 0 018.232-4.41 60.46 60.46 0 00-.491-6.347m-15.482 0a50.57 50.57 0 00-2.658-.813A59.905 59.905 0 0112 3.493a59.902 59.902 0 0110.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.697 50.697 0 0112 13.489a50.702 50.702 0 017.74-3.342M6.75 15a.75.75 0 100-1.5.75.75 0 000 1.5zm0 0v-3.675A55.378 55.378 0 0112 8.443m-7.007 11.55A5.981 5.981 0 006.75 15.75v-1.5"/></svg>
-                </div>
-                <h4 class="text-white font-bold text-sm uppercase tracking-wide mb-1">Formation de l'équipe</h4>
-                <p class="text-white/70 text-xs">Formation complète de votre équipe aux 3 espaces du Pôle Santé, aux entretiens pharmaceutiques et aux protocoles.</p>
-            </div>
-            <div class="bg-white/15 border border-white/25 rounded-3xl p-5 text-center">
-                <div class="w-11 h-11 mx-auto mb-3 bg-white/20 rounded-2xl flex items-center justify-center">
-                    <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v12m-3-2.818l.879.659c1.171.879 3.07.879 4.242 0 1.172-.879 1.172-2.303 0-3.182C13.536 12.219 12.768 12 12 12c-.725 0-1.45-.22-2.003-.659-1.106-.879-1.106-2.303 0-3.182s2.9-.879 4.006 0l.415.33M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                </div>
-                <h4 class="text-white font-bold text-sm uppercase tracking-wide mb-1">Aide au financement</h4>
-                <p class="text-white/70 text-xs">Formule Complète : accompagnement pour le forfait équipement de 1 225 € versé la 1re année de téléconsultation. Paramétrage des codes et facturation des actes.</p>
-            </div>
-        </div>
-
-        <!-- 3 espaces détaillés avec badges de certification -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
-
-            <!-- Espace 1 -->
-            <div class="border-2 border-eg-500 rounded-3xl shadow-lg flex flex-col overflow-hidden">
-                <!-- Zone titre blanche -->
-                <div class="bg-white px-5 py-4 border-b-2 border-eg-100">
-                    <div class="flex items-center gap-3">
-                        <div class="w-14 h-14 shrink-0">
-                            <img src="icone-espace1-teleconsultaion.png" alt="Téléconsultation" class="w-full h-full object-contain">
-                        </div>
-                        <div>
-                            <span class="text-eg-500 text-xs font-bold uppercase tracking-wide">Espace 1</span>
-                            <h3 class="text-en-700 font-black text-lg leading-tight">Téléconsultation</h3>
-                        </div>
-                    </div>
-                </div>
-                <!-- Zone contenu colorée -->
-                <div class="bg-en-50 px-5 py-5 flex-1">
-                    <ul class="space-y-3 text-base text-slate-700">
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Livraison, installation et paramétrage</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Formation du personnel</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>SAV local</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Aide à la cotation</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Remboursement d'actes</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Assistance et SAV local</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Plate-forme téléconsultation locale</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>ClikOdoc — leader du marché</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Déjà équipé (Medadom ou autre) ? Formule Connect</li>
-                    </ul>
-                </div>
-                <!-- Bande logos blanche -->
-                <div class="bg-white border-t-2 border-eg-100 px-5 py-4 flex flex-wrap gap-3 items-center justify-center">
-                    <img src="logo-aide-rosp.png" alt="Aide ROSP" class="h-12 w-auto">
-                    <img src="logo-compatible-teleconsultation.png" alt="Compatible Téléconsultation" class="h-12 w-auto">
-                    <img src="logo-garantie-2ans.png" alt="Garantie 2 ans" class="h-12 w-auto">
-                    <img src="logo-made-in-france.png" alt="Made in France" class="h-12 w-auto">
-                </div>
-            </div>
-
-            <!-- Espace 2 -->
-            <div class="border-2 border-eg-500 rounded-3xl shadow-lg flex flex-col overflow-hidden">
-                <!-- Zone titre blanche -->
-                <div class="bg-white px-5 py-4 border-b-2 border-eg-100">
-                    <div class="flex items-center gap-3">
-                        <div class="w-14 h-14 shrink-0">
-                            <img src="icone-entretiens-pharmacie.png" alt="Entretiens Pharmaceutiques" class="w-full h-full object-contain">
-                        </div>
-                        <div>
-                            <span class="text-eg-500 text-xs font-bold uppercase tracking-wide">Espace 2</span>
-                            <h3 class="text-en-700 font-black text-lg leading-tight">Entretiens Pharmaceutiques</h3>
-                        </div>
-                    </div>
-                </div>
-                <!-- Zone contenu colorée -->
-                <div class="bg-pharma-50 px-5 py-5 flex-1">
-                    <ul class="space-y-3 text-base text-slate-700">
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Guides des entretiens pharmaceutiques</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Aide à la cotation</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Adéquation des besoins du territoire / choix des thématiques</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Facturation des entretiens</li>
-                    </ul>
-                </div>
-                <!-- Bande logos blanche -->
-                <div class="bg-white border-t-2 border-eg-100 px-5 py-4 flex flex-wrap gap-3 items-center justify-center">
-                    <img src="actes-ngap.png" alt="Actes NGAP — Rémunéré Assurance Maladie" class="h-12 w-auto">
-                    <img src="logo-conforme-convention.png" alt="Conforme Convention" class="h-12 w-auto">
-                </div>
-            </div>
-
-            <!-- Espace 3 -->
-            <div class="border-2 border-eg-500 rounded-3xl shadow-lg flex flex-col overflow-hidden">
-                <!-- Zone titre blanche -->
-                <div class="bg-white px-5 py-4 border-b-2 border-eg-100">
-                    <div class="flex items-center gap-3">
-                        <div class="w-14 h-14 shrink-0">
-                            <img src="icine-espace2-prevention.png" alt="Prévention" class="w-full h-full object-contain">
-                        </div>
-                        <div>
-                            <span class="text-eg-500 text-xs font-bold uppercase tracking-wide">Espace 3</span>
-                            <h3 class="text-en-700 font-black text-lg leading-tight">Prévention</h3>
-                        </div>
-                    </div>
-                </div>
-                <!-- Zone contenu colorée -->
-                <div class="bg-prev-50 px-5 py-5 flex-1">
-                    <ul class="space-y-3 text-base text-slate-700">
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Éducation à la santé</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Convention avec les acteurs et partenaires locaux</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Sélection des thématiques</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Calendrier personnalisé et adapté d'animations</li>
-                        <li class="flex items-start gap-2"><svg class="w-5 h-5 text-eg-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>Convention avec les acteurs de prévention</li>
-                    </ul>
-                </div>
-                <!-- Bande logos blanche -->
-                <div class="bg-white border-t-2 border-eg-100 px-5 py-4 flex flex-wrap gap-3 items-center justify-center">
-                    <img src="logo-conforme-convention.png" alt="Conforme Convention" class="h-12 w-auto">
-                    <img src="plus-de-patients.png" alt="Plus de patients" class="h-12 w-auto">
-                </div>
-            </div>
-        </div>
-
-        <!-- CTA card -->
-        <div class="bg-white rounded-3xl p-8 md:p-10 shadow-2xl max-w-2xl mx-auto text-center">
-            <h3 class="font-black text-2xl text-en-600 mb-2">Passez à l'action</h3>
-            <div class="flex items-center justify-center gap-2 flex-wrap mb-8">
-                <img src="logo-elodiatech.png" alt="Elodia Tech" class="h-8 w-auto">
-                <p class="text-slate-500 text-sm">vous recontacte sous 48 h pour étudier votre projet.</p>
-            </div>
-            <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="https://elodiatech.com/contact" target="_blank" rel="noopener" class="btn-primary text-base flex items-center justify-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15.59 14.37a6 6 0 01-5.84 7.38v-4.8m5.84-2.58a14.98 14.98 0 006.16-12.12A14.98 14.98 0 009.631 8.41m5.96 5.96a14.926 14.926 0 01-5.841 2.58m-.119-8.54a6 6 0 00-7.381 5.84h4.8m2.581-5.84a14.927 14.927 0 00-2.58 5.84m2.699 2.7c-.103.021-.207.041-.311.06a15.09 15.09 0 01-2.448-2.448 14.9 14.9 0 01.06-.312m-2.24 2.39a4.493 4.493 0 00-1.757 4.306 4.493 4.493 0 004.306-1.758M16.5 9a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/></svg>
-                    Demander une démo
-                </a>
-                <a href="https://elodiatech.com/contact" target="_blank" rel="noopener" class="btn-secondary text-base flex items-center justify-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
-                    Planifier un rendez-vous
-                </a>
-            </div>
-            <div class="mt-8 pt-6 border-t border-slate-100 flex flex-col sm:flex-row justify-center gap-6 text-sm text-slate-500">
-                <div class="flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4 text-eg-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
-                    <span>0696 41 22 55</span>
-                </div>
-                <div class="flex items-center justify-center gap-2">
-                    <svg class="w-4 h-4 text-eg-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75"/></svg>
-                    <a href="mailto:frederic.arnobe@elodiatech.fr" class="text-en-600 font-semibold">frederic.arnobe@elodiatech.fr</a>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- ═══════════ FOOTER ═══════════ -->
-<footer class="bg-en-600 text-white/60 py-12 mt-auto border-t-4 border-eg-500">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div class="flex flex-col md:flex-row justify-between items-center gap-8 mb-8">
-            <div class="text-center md:text-left">
-                <div class="flex flex-col items-center md:items-start gap-3 mb-3">
-                    <img src="logo-pole-sante.png" alt="le Pôle Santé — Concept care" class="h-14 w-auto">
-                    <img src="logo-elodiatech.png" alt="Elodia Tech" class="h-7 w-auto brightness-0 invert opacity-70">
-                </div>
-                <p class="text-white/50 text-sm italic">"L'officine au Service du Territoire, Un levier de croissance."</p>
-            </div>
-            <div class="flex flex-wrap justify-center md:justify-end items-center gap-5">
-                <div class="bg-white rounded-2xl p-3 shadow-sm">
-                    <img src="https://elodiatech.com/wp-content/uploads/2025/05/logo-clicodoc-150x150.png" alt="ClikOdoc" class="h-16 w-auto">
-                </div>
-                <div class="bg-white rounded-2xl p-3 shadow-sm">
-                    <img src="https://elodiatech.com/wp-content/uploads/2025/05/logo-medispot-150x150.png" alt="Medispot" class="h-16 w-auto">
-                </div>
-                <div class="bg-white rounded-2xl p-3 shadow-sm">
-                    <img src="https://elodiatech.com/wp-content/uploads/2023/05/Sydel-150x150.jpg" alt="Sydel" class="h-16 w-auto">
-                </div>
-            </div>
-        </div>
-        <p class="text-center text-xs opacity-50">Document confidentiel — cadre légal CSP art. R.4235-22 à R.4235-25 · Contenu à orientation exclusivité santé publique · © Elodia Tech</p>
-    </div>
-</footer>
-
-<script>
-    function showPage(pageId) {
-        document.querySelectorAll('.page-content').forEach(el => el.classList.remove('active'));
-        document.getElementById(pageId).classList.add('active');
-
-        const colorMap = {
-            'concept':    'border-eg-500',
-            'telecons':   'border-en-600',
-            'entretiens': 'border-pharma-500',
-            'prevention': 'border-prev-500',
-            'croissance': 'border-croiss-500',
-            'territoire': 'border-territ-500',
-            'simulateur': 'border-en-600'
-        };
-
-        document.querySelectorAll('.nav-btn-item').forEach(li => {
-            li.classList.remove('nav-active');
-        });
-
-        document.querySelectorAll('.nav-btn').forEach(btn => {
-            const target = btn.dataset.target;
-            if (target === pageId) {
-                btn.parentElement.classList.add('nav-active');
-                btn.scrollIntoView({ behavior:'smooth', block:'nearest', inline:'center' });
-            }
-        });
-
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-</script>
-<!-- v2026-12-04 -->
 </body>
 </html>
-
