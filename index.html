@@ -76,6 +76,9 @@
                         <button onclick="showPage('croissance')" class="nav-btn px-4 py-5 text-sm font-bold text-en-600 hover:text-eg-500 whitespace-nowrap transition-colors" data-target="croissance">Levier de Croissance</button>
                     </li>
                     <li class="nav-btn-item">
+                        <button onclick="showPage('simulateur')" class="nav-btn px-4 py-5 text-sm font-bold text-en-600 hover:text-eg-500 whitespace-nowrap transition-colors" data-target="simulateur">Simulateur de gains</button>
+                    </li>
+                    <li class="nav-btn-item">
                         <button onclick="showPage('territoire')" class="nav-btn px-4 py-5 text-sm font-bold text-en-600 hover:text-eg-500 whitespace-nowrap transition-colors" data-target="territoire">Contexte Territorial</button>
                     </li>
                 </ul>
@@ -119,6 +122,9 @@
                         <button onclick="showPage('prevention')" class="bg-white text-eg-600 text-sm px-5 py-2.5 rounded-full border border-eg-200 hover:bg-eg-50 transition-colors flex items-center gap-2">
                             <span class="bg-eg-500 text-white w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold shrink-0">3</span>
                             prévention
+                        </button>
+                        <button onclick="showPage('simulateur')" class="bg-eg-500 text-white text-sm font-bold px-5 py-2.5 rounded-full hover:bg-eg-600 transition-colors flex items-center gap-2">
+                            Simuler mes gains →
                         </button>
                     </div>
                 </div>
@@ -335,6 +341,7 @@
                             <img src="logo-rgpd.png" alt="Conforme RGPD" class="h-10 w-auto">
                             <img src="logo-hds.png" alt="Hébergement Données de Santé" class="h-10 w-auto">
                             <img src="logo-garantie-2ans.png" alt="Garantie 2 ans" class="h-10 w-auto">
+                            <img src="logo-made-in-france.png" alt="Made in France" class="h-10 w-auto">
                         </div>
                     </div>
                 </div>
@@ -352,7 +359,7 @@
                         <ul class="space-y-2 text-sm">
                             <li class="flex items-center gap-2 text-white/80"><svg class="w-4 h-4 text-eg-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Médecins disponibles 7j/7 — délai moyen &lt; 15 min</li>
                             <li class="flex items-center gap-2 text-white/80"><svg class="w-4 h-4 text-eg-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Connexion sécurisée et chiffrée, conforme HDS</li>
-                            <li class="flex items-center gap-2 text-white/80"><svg class="w-4 h-4 text-eg-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Remboursement Sécurité Sociale — tarif consultation de médecine générale</li>
+                            <li class="flex items-center gap-2 text-white/80"><svg class="w-4 h-4 text-eg-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Prise en charge par l'Assurance Maladie : téléconsultation du généraliste à 29,60 € en Martinique (plateforme agréée, parcours de soins)</li>
                             <li class="flex items-center gap-2 text-white/80"><svg class="w-4 h-4 text-eg-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>Ordonnance électronique remise immédiatement à la pharmacie</li>
                         </ul>
                     </div>
@@ -598,7 +605,7 @@
             <div class="flex flex-col lg:flex-row gap-8 items-center">
                 <div class="flex-1">
                     <div class="text-xs uppercase tracking-widest text-croiss-100 mb-3 font-bold">Levier de Croissance · Pôle Santé</div>
-                    <h2 class="text-4xl md:text-5xl font-black uppercase text-white mb-3 leading-tight">Faites de votre pharmacie<br>une machine à revenus</h2>
+                    <h2 class="text-4xl md:text-5xl font-black uppercase text-white mb-3 leading-tight">Structurez votre pharmacie en un<br>modèle économique d'avenir</h2>
                     <p class="text-white/80 text-lg font-bold">3 espaces · 3 sources de revenus complémentaires · 1 seul investissement</p>
                 </div>
                 <div class="grid grid-cols-3 gap-3 shrink-0 w-full lg:w-auto">
@@ -882,6 +889,147 @@
     </div>
 </section>
 
+<!-- ═══════════ SIMULATEUR DE GAINS ═══════════ -->
+<section id="simulateur" class="page-content">
+    <div class="w-full px-4 sm:px-6 lg:px-8 py-12" style="background:linear-gradient(135deg,#1a3570 0%,#3060c0 100%)">
+        <div class="max-w-7xl mx-auto text-white">
+            <div class="text-xs uppercase tracking-widest text-eg-200 mb-3 font-bold">Simulateur · Pôle Santé</div>
+            <h2 class="text-4xl md:text-5xl font-black uppercase mb-3 leading-tight">Simulez les honoraires<br>de votre Pôle Santé</h2>
+            <p class="text-white/80 text-lg max-w-3xl">Ajustez vos volumes : le simulateur calcule les honoraires pris en charge par l'Assurance Maladie, tarifs Martinique (DROM), et le délai de retour sur votre investissement.</p>
+        </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Colonne saisies -->
+        <div class="lg:col-span-2 space-y-6">
+
+            <!-- Formule -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+                <h3 class="text-xl font-black text-en-600 mb-4">1. Votre formule</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="sim-choice flex gap-3 items-start border-2 rounded-2xl p-4 cursor-pointer">
+                        <input type="radio" name="formule" value="complete" checked class="mt-1 accent-[#7dc23f]">
+                        <span><b class="text-en-700">Formule Complète · 4 999 € TTC</b><br><span class="text-sm text-slate-500">Officine sans téléconsultation : Medispot ONE fourni et installé</span></span>
+                    </label>
+                    <label class="sim-choice flex gap-3 items-start border-2 rounded-2xl p-4 cursor-pointer">
+                        <input type="radio" name="formule" value="connect" class="mt-1 accent-[#7dc23f]">
+                        <span><b class="text-en-700">Formule Connect · 2 999 € TTC</b><br><span class="text-sm text-slate-500">Déjà équipé (Medadom ou autre) : solution conservée</span></span>
+                    </label>
+                </div>
+                <div class="mt-4 flex flex-col gap-2 text-sm">
+                    <label id="opt-ecran-wrap" class="flex items-center gap-2"><input type="checkbox" id="opt-ecran" class="accent-[#7dc23f]"> Option écran pour le Medispot ONE (+ 690 € TTC)</label>
+                    <label id="opt-forfait-wrap" class="hidden items-center gap-2"><input type="checkbox" id="opt-forfait" class="accent-[#7dc23f]"> Mon officine n'a jamais perçu le forfait équipement téléconsultation de la 1re année</label>
+                </div>
+            </div>
+
+            <!-- Téléconsultation -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+                <h3 class="text-xl font-black text-en-600 mb-1">2. Téléconsultation assistée</h3>
+                <p class="text-sm text-slate-500 mb-4">Forfait assistance : 25 € par tranche de 5 téléconsultations dans l'année, plafonné à 750 €. Forfait équipement : 1 225 € la 1re année.</p>
+                <div class="flex items-center gap-4">
+                    <input type="range" id="tlc" min="0" max="40" value="12" class="flex-1 accent-[#1a3570]">
+                    <span class="w-48 text-right"><b id="tlc-v" class="text-2xl text-en-700">12</b> <span class="text-sm">téléconsultations / mois</span></span>
+                </div>
+            </div>
+
+            <!-- Entretiens -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+                <h3 class="text-xl font-black text-en-600 mb-1">3. Entretiens pharmaceutiques</h3>
+                <p class="text-sm text-slate-500 mb-4">Nombre de patients accompagnés par an. Tarifs DROM de la 1re année, paiement à l'acte.</p>
+                <div id="lst-entretiens" class="divide-y divide-slate-100"></div>
+            </div>
+
+            <!-- Prévention -->
+            <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6">
+                <h3 class="text-xl font-black text-en-600 mb-1">4. Prévention, dépistage, vaccination</h3>
+                <p class="text-sm text-slate-500 mb-4">Nombre d'actes par an. Tarifs DROM, hors produit (vaccin, antibiotique) facturé à part.</p>
+                <div id="lst-prevention" class="divide-y divide-slate-100"></div>
+            </div>
+        </div>
+
+        <!-- Colonne résultats -->
+        <div class="lg:col-span-1">
+            <div class="lg:sticky lg:top-24 space-y-4">
+                <div class="rounded-3xl p-6 text-white" style="background:#1a3570">
+                    <p class="text-xs uppercase tracking-widest text-eg-200 font-bold mb-2">Honoraires de la 1re année</p>
+                    <p id="r-total" class="text-5xl font-black text-eg-400 leading-none">0 €</p>
+                    <div class="mt-5 space-y-3 text-sm">
+                        <div><div class="flex justify-between"><span>Téléconsultation</span><b id="r-tlc">0 €</b></div><div class="h-2 bg-white/15 rounded-full mt-1"><div id="b-tlc" class="h-2 rounded-full bg-eb-500" style="width:0"></div></div></div>
+                        <div><div class="flex justify-between"><span>Entretiens</span><b id="r-ent">0 €</b></div><div class="h-2 bg-white/15 rounded-full mt-1"><div id="b-ent" class="h-2 rounded-full bg-pharma-500" style="width:0"></div></div></div>
+                        <div><div class="flex justify-between"><span>Prévention</span><b id="r-prev">0 €</b></div><div class="h-2 bg-white/15 rounded-full mt-1"><div id="b-prev" class="h-2 rounded-full bg-eg-500" style="width:0"></div></div></div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-6 space-y-3 text-sm">
+                    <div class="flex justify-between"><span>Investissement Pôle Santé</span><b id="r-inv" class="text-en-700">0 €</b></div>
+                    <div class="flex justify-between"><span>Solde de la 1re année</span><b id="r-solde" class="text-en-700">0 €</b></div>
+                    <div class="flex justify-between"><span>Honoraires les années suivantes</span><b id="r-an2" class="text-en-700">0 €</b></div>
+                    <div class="rounded-2xl bg-eg-50 border border-eg-200 p-4 text-center mt-2">
+                        <p class="text-xs uppercase tracking-widest text-eg-700 font-bold">Retour sur investissement</p>
+                        <p id="r-roi" class="text-3xl font-black text-eg-700 mt-1">–</p>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-500 leading-relaxed">Simulation indicative : honoraires bruts versés par l'Assurance Maladie, hors marge sur les produits délivrés et hors activité induite. Les volumes sont vos hypothèses ; aucun résultat n'est garanti. Tarifs : ameli.fr (téléconsultation, mai 2026), FSPF (honoraires DROM, janvier 2025), convention pharmaceutique et avenant n° 1 (paiement à l'acte depuis le 8 janvier 2025). Les années suivantes : séquences de suivi à 31,50 € pour les patients accompagnés, mêmes volumes pour les autres actes.</p>
+                <a href="https://elodiatech.com/contact" target="_blank" rel="noopener" class="btn-primary w-full text-center">Recevoir une étude personnalisée</a>
+            </div>
+        </div>
+    </div>
+</section>
+<script>
+(function(){
+  const ENT=[["avk","Anticoagulants AVK","année 1 : 52,50 € · suivi : 31,50 €/an",52.5,31.5,10],
+             ["aod","Anticoagulants oraux directs","année 1 : 52,50 € · suivi : 31,50 €/an",52.5,31.5,10],
+             ["ast","Asthme","année 1 : 52,50 € · suivi : 31,50 €/an",52.5,31.5,10],
+             ["acl","Anticancéreux oraux au long cours","année 1 : 63 € · suivi : 31,50 €/an",63,31.5,5],
+             ["aca","Autres anticancéreux oraux","année 1 : 84 € · suivi : 31,50 €/an",84,31.5,0],
+             ["bpm","Bilan partagé de médication","année 1 : 68,25 € · suivi : 31,50 €/an",68.25,31.5,15],
+             ["efe","Femme enceinte","5,25 € par entretien",5.25,5.25,20],
+             ["epa","Antalgiques opioïdes de palier II","5,25 € par entretien",5.25,5.25,40],
+             ["rdp","Mon Bilan Prévention","31,50 € par bilan, pris en charge à 100 %",31.5,31.5,50]];
+  const PRE=[["inj","Vaccinations : injection","7,88 € par injection",7.88,250],
+             ["vpr","Vaccinations : prescription + injection","10,08 € par acte",10.08,60],
+             ["ap","TROD angine avec antibiotique","15,75 € par test",15.75,30],
+             ["an","TROD angine sans antibiotique","10,50 € par test",10.5,40],
+             ["cp","TROD cystite avec antibiotique","15,75 € par test",15.75,30],
+             ["cn","TROD cystite sans antibiotique","10,50 € par test",10.5,10],
+             ["kit","Kits de dépistage colorectal remis","3 € par kit",3,60]];
+  const eur=v=>Math.round(v).toLocaleString('fr-FR')+' €';
+  const st={};
+  function row(id,label,detail,def){
+    st[id]=def;
+    return `<div class="flex items-center justify-between gap-3 py-3"><div><p class="font-bold text-en-700 text-sm">${label}</p><p class="text-xs text-slate-500">${detail}</p></div>
+      <div class="flex items-center gap-2 shrink-0"><button type="button" data-k="${id}" data-d="-1" class="sim-b w-8 h-8 rounded-full border-2 border-eg-500 text-eg-600 font-black">−</button>
+      <input data-k="${id}" type="number" min="0" value="${def}" class="sim-i w-16 text-center border border-slate-300 rounded-lg py-1 font-bold">
+      <button type="button" data-k="${id}" data-d="1" class="sim-b w-8 h-8 rounded-full bg-eg-500 text-white font-black">+</button></div></div>`;
+  }
+  document.getElementById('lst-entretiens').innerHTML=ENT.map(e=>row(e[0],e[1],e[2],e[5])).join('');
+  document.getElementById('lst-prevention').innerHTML=PRE.map(e=>row(e[0],e[1],e[2],e[4])).join('');
+  const $=id=>document.getElementById(id);
+  function calc(){
+    const connect=document.querySelector('input[name=formule]:checked').value==='connect';
+    $('opt-ecran-wrap').style.display=connect?'none':'flex';
+    $('opt-forfait-wrap').style.display=connect?'flex':'none';
+    document.querySelectorAll('.sim-choice').forEach(l=>{const on=l.querySelector('input').checked;l.style.borderColor=on?'#7dc23f':'#e2e8f0';l.style.background=on?'#f2fae6':'#fff';});
+    const n=+$('tlc').value; $('tlc-v').textContent=n;
+    const assist=Math.min(750,Math.ceil(n*12/5)*25);
+    const equip=(!connect||$('opt-forfait').checked)?1225:0;
+    const tlc1=assist+equip, tlc2=assist;
+    let ent1=0,ent2=0; ENT.forEach(e=>{ent1+=st[e[0]]*e[3]; ent2+=st[e[0]]*e[4];});
+    let prev=0; PRE.forEach(e=>{prev+=st[e[0]]*e[3];});
+    const tot=tlc1+ent1+prev, an2=tlc2+ent2+prev;
+    const inv=connect?2999:(4999+($('opt-ecran').checked?690:0));
+    $('r-total').textContent=eur(tot); $('r-tlc').textContent=eur(tlc1); $('r-ent').textContent=eur(ent1); $('r-prev').textContent=eur(prev);
+    const mx=Math.max(tlc1,ent1,prev,1);
+    $('b-tlc').style.width=(100*tlc1/mx)+'%'; $('b-ent').style.width=(100*ent1/mx)+'%'; $('b-prev').style.width=(100*prev/mx)+'%';
+    $('r-inv').textContent=eur(inv); $('r-solde').textContent=(tot-inv>=0?'+ ':'− ')+eur(Math.abs(tot-inv)); $('r-an2').textContent=eur(an2)+' / an';
+    $('r-roi').textContent= tot>0 ? (Math.ceil(inv/(tot/12))<=24 ? Math.ceil(inv/(tot/12))+' mois' : 'plus de 24 mois') : '–';
+  }
+  document.querySelectorAll('.sim-b').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.k;st[k]=Math.max(0,st[k]+(+b.dataset.d));document.querySelector('.sim-i[data-k="'+k+'"]').value=st[k];calc();}));
+  document.querySelectorAll('.sim-i').forEach(i=>i.addEventListener('input',()=>{st[i.dataset.k]=Math.max(0,parseInt(i.value)||0);calc();}));
+  document.querySelectorAll('input[name=formule],#opt-ecran,#opt-forfait,#tlc').forEach(x=>{x.addEventListener('input',calc);x.addEventListener('change',calc);});
+  calc();
+})();
+</script>
+
 </main>
 
 <!-- ═══════════ OFFRE COMMERCIALE ═══════════ -->
@@ -904,6 +1052,7 @@
                     <p class="text-sm mt-2">Officine déjà équipée (Medadom ou autre) : votre solution est conservée et intégrée au parcours, formation de l'équipe, espaces 2 et 3 complets.</p>
                 </div>
             </div>
+            <button onclick="showPage('simulateur')" class="bg-white text-en-700 font-black px-6 py-3 rounded-full hover:bg-eg-50 transition-colors mb-6">Simuler les honoraires de mon officine →</button>
             <p class="text-white/80 max-w-2xl mx-auto text-base">
                 <img src="https://elodiatech.com/wp-content/uploads/2023/11/elodia-tech-LOGO-B.png" alt="Elodia Tech" class="h-5 w-auto brightness-0 invert inline-block align-middle mr-1">
                 — De l'audit à la mise en service complète, formation de votre équipe comprise.
@@ -978,6 +1127,7 @@
                     <img src="logo-aide-rosp.png" alt="Aide ROSP" class="h-12 w-auto">
                     <img src="logo-compatible-teleconsultation.png" alt="Compatible Téléconsultation" class="h-12 w-auto">
                     <img src="logo-garantie-2ans.png" alt="Garantie 2 ans" class="h-12 w-auto">
+                    <img src="logo-made-in-france.png" alt="Made in France" class="h-12 w-auto">
                 </div>
             </div>
 
@@ -1113,7 +1263,8 @@
             'entretiens': 'border-pharma-500',
             'prevention': 'border-prev-500',
             'croissance': 'border-croiss-500',
-            'territoire': 'border-territ-500'
+            'territoire': 'border-territ-500',
+            'simulateur': 'border-en-600'
         };
 
         document.querySelectorAll('.nav-btn-item').forEach(li => {
@@ -1131,7 +1282,7 @@
         window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 </script>
-<!-- v2026-06-02 -->
+<!-- v2026-12-04 -->
 </body>
 </html>
 
