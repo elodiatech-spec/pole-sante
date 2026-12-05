@@ -55,6 +55,9 @@ nav a:hover{color:var(--vertf)}
 .hero-card ul{list-style:none;padding:0;margin:0 0 26px;font-size:16px}
 .hero-card li{padding-left:14px;position:relative;margin-bottom:8px}
 .hero-card li::before{content:'·';position:absolute;left:0}
+.hc-btns{display:flex;flex-direction:column;gap:10px}
+.hc-btns .btn{width:100%;justify-content:center}
+.hc-sim{background:#fff;color:var(--marine);font-weight:800}.hc-sim:hover{background:#f0f8e6}
 @media(max-width:960px){.hero-in{flex-direction:column;align-items:stretch}.hero-card{width:100%}}
 .badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 14px}
 .badges img{height:40px;width:auto}
@@ -64,8 +67,12 @@ nav a:hover{color:var(--vertf)}
 @media(max-width:980px){.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}}
 @media(max-width:560px){.grid4{grid-template-columns:1fr}}
 .card{background:#fff;border:1px solid var(--bord);border-radius:22px;padding:24px}
-.fact .n{font-size:30px;font-weight:900;color:var(--marine);line-height:1}
-.fact h3{font-size:17px;margin:10px 0 6px}
+.fact{position:relative;border:0;border-top:6px solid var(--c);background:linear-gradient(180deg,var(--bg) 0%,#fff 75%);box-shadow:0 12px 30px rgba(26,53,112,.08);transition:transform .2s,box-shadow .2s}
+.fact:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(26,53,112,.14)}
+.fact .fic{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:var(--c);font-size:24px;margin-bottom:14px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+.f1{--c:#7dc23f;--bg:#eef8e3}.f2{--c:#2f7de1;--bg:#e6f0fd}.f3{--c:#14a3a3;--bg:#e2f6f5}.f4{--c:#8b5cf6;--bg:#f1ebfe}
+.fact .n{font-size:28px;font-weight:900;color:var(--c);line-height:1.05;filter:brightness(.85)}
+.fact h3{font-size:17px;margin:10px 0 6px;color:var(--marine)}
 .fact p{margin:0;font-size:15px;color:var(--doux)}
 .src{font-size:13px;color:var(--doux);margin-top:18px}
 .espace{display:flex;flex-direction:column;border-top:6px solid var(--vert)}
@@ -134,9 +141,9 @@ details ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:var(--doux)}
 .cmp td.lbl{font-weight:600;color:var(--marine)}
 .cmp td.lbl small{display:block;font-weight:400;color:var(--doux)}
 @media(max-width:700px){.cmp{font-size:13.5px}.cmp th,.cmp td{padding:10px 8px}.cmp thead th .px{font-size:19px;white-space:nowrap}.badges img{height:38px}}
-.excl{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
-@media(max-width:760px){.excl{grid-template-columns:1fr}}
-.excl ul{margin:8px 0 0;padding-left:18px;font-size:15px}
+.excl{display:flex;gap:14px;align-items:flex-start;margin-top:22px;background:#fff8e6;border:1px solid #f5d88a;border-left:6px solid #f0b429;border-radius:16px;padding:16px 20px}
+.excl-ic{font-size:22px;color:#c98a00;line-height:1.2}
+.excl b{color:var(--marine)}.excl p{margin:4px 0 0;font-size:15px}
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px;counter-reset:s}
 @media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}
 .step{background:#fff;border:1px solid var(--bord);border-radius:18px;padding:18px}
@@ -155,17 +162,49 @@ details ul{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:var(--doux)}
 .ref img{border-radius:22px}
 .ref ul{padding-left:18px}
 /* faq */
-.faq details{background:#fff;border:1px solid var(--bord);border-radius:16px;padding:16px 20px;margin-bottom:12px}
-.faq summary{font-size:16.5px;color:var(--marine)}
-.faq summary::before{color:var(--vertf)}
-.faq p{margin:10px 0 0;color:var(--txt)}
+.faq .faq-hint{color:var(--doux);margin:-14px 0 22px;padding:0;font-size:15px}
+.faq details{background:#fff;border:1px solid var(--bord);border-left:5px solid var(--vert);border-radius:16px;margin-bottom:12px;transition:box-shadow .2s,border-color .2s}
+.faq details:hover{box-shadow:0 10px 26px rgba(26,53,112,.10);border-color:var(--vert)}
+.faq summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;padding:18px 20px;font-size:16.5px;font-weight:700;color:var(--marine)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:none!important}
+.faq summary .q{flex:1}
+.faq summary .tg{flex-shrink:0;display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--vertf);background:#eef8e3;border-radius:999px;padding:6px 12px;white-space:nowrap}
+.faq summary .tg::after{content:'+';display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--vert);color:#fff;font-size:16px;line-height:1;transition:transform .25s}
+.faq details[open] summary .tg::after{transform:rotate(45deg)}
+.faq details[open] summary .tg .tl::before{content:'Masquer'}
+.faq summary .tg .tl::before{content:'Voir la réponse'}
+.faq details[open]{border-left-color:var(--marine)}
+.faq p{margin:0;padding:0 20px 20px;color:var(--txt)}
+@media(max-width:600px){.faq summary .tg .tl{display:none}}
 /* contact */
 .contact{background:linear-gradient(135deg,var(--vertf) 0%,var(--marine) 100%);color:#fff;text-align:center}
 .contact h2{color:#fff}
 .contact .lead{color:#e2e8f0;margin:12px auto 26px}
 .contact .cta-row{justify-content:center}
-.formbox{background:#fff;border-radius:22px;max-width:760px;margin:0 auto;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.25)}
-.formbox iframe{width:100%;height:1650px;border:0;display:block}
+.formbox{background:#fff;color:var(--txt);border-radius:22px;max-width:760px;margin:0 auto;padding:32px;text-align:left;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.aform label{display:block;font-weight:700;font-size:14.5px;color:var(--marine);margin-bottom:14px}
+.aform input:not([type=radio]):not([type=checkbox]),.aform textarea{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:16px;padding:12px 14px;border:1.5px solid var(--bord);border-radius:12px;background:#fafbfc;color:var(--txt);box-sizing:border-box}
+.aform input:focus,.aform textarea:focus{outline:none;border-color:var(--vert);background:#fff;box-shadow:0 0 0 4px rgba(125,194,63,.18)}
+.fg2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}.fg2 .full{grid-column:1/-1}
+@media(max-width:600px){.fg2{grid-template-columns:1fr}.formbox{padding:22px 18px}}
+.aform fieldset{border:0;padding:0;margin:4px 0 16px}
+.aform legend{font-weight:700;font-size:14.5px;color:var(--marine);margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.aform .chip{margin:0;font-weight:600;cursor:pointer}
+.chip input{position:absolute;opacity:0;pointer-events:none}
+.chip span{display:inline-block;padding:9px 15px;border:1.5px solid var(--bord);border-radius:999px;font-size:14.5px;background:#fafbfc;transition:all .15s}
+.chip:hover span{border-color:var(--vert)}
+.chip input:checked+span{background:var(--vert);border-color:var(--vert);color:#fff}
+.chip input:focus-visible+span{box-shadow:0 0 0 4px rgba(125,194,63,.3)}
+.aform input.bad,.aform textarea.bad{border-color:#e05252!important;background:#fff5f5!important}
+.aform fieldset.bad legend,.aform label.bad{color:#c53030}
+.ferr{color:#c53030;font-weight:700;margin:0 0 12px}
+.fsend{width:100%;justify-content:center;font-size:17px;padding:15px}
+.fsend:disabled{opacity:.7;cursor:wait}
+.fnote{font-size:13px;color:var(--doux);margin:10px 0 0;text-align:center}
+.fok{text-align:center;padding:30px 10px}.fok-ic{width:64px;height:64px;border-radius:50%;background:var(--vert);color:#fff;font-size:34px;font-weight:900;display:grid;place-items:center;margin:0 auto 14px}
+.fok h3{color:var(--marine);margin:0 0 8px}
 footer{background:var(--marine2);color:#cbd5e1;font-size:14px;padding:30px 0}
 footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center}
 footer a{color:#c4eb8e}
@@ -195,13 +234,12 @@ footer a{color:#c4eb8e}
     <div class="hero-txt">
       <h1>LE PÔLE SANTÉ</h1>
       <div class="pills"><span class="pill pv">Concept Care</span><span class="pill pw">conforme à votre convention</span></div>
-      <p class="tagline">Transformez votre pharmacie en véritable hub de santé de proximité :</p>
+      <p class="tagline">Transformez votre pharmacie en véritable hub de santé de proximité</p>
       <p class="trois"><span>3</span> espaces complémentaires</p>
       <div class="hbtns">
         <a href="#espaces" class="hb"><i>1</i>téléconsultation</a>
         <a href="#espaces" class="hb"><i>2</i>entretien pharmaceutique</a>
         <a href="#espaces" class="hb"><i>3</i>prévention</a>
-        <a href="#simulateur" class="hb hbv">Simuler mes gains →</a>
       </div>
     </div>
     <div class="hero-card">
@@ -212,7 +250,7 @@ footer a{color:#c4eb8e}
         <li>Modernisez votre offre</li>
         <li>Et devenez un acteur majeur de la santé dans votre ville.</li>
       </ul>
-      <a class="btn btn-v" href="#contact" style="width:100%;justify-content:center">Demander une démo</a>
+      <div class="hc-btns"><a class="btn btn-v" href="#contact">Demander une démo</a><a class="btn hc-sim" href="#simulateur">Simuler mes gains →</a></div>
     </div>
   </div>
 </div>
@@ -224,10 +262,10 @@ footer a{color:#c4eb8e}
     <h2>Vos nouvelles missions sont rémunérées. Encore faut-il les organiser.</h2>
     <p class="lead">Depuis 2023, la réglementation a élargi le rôle du pharmacien. Les actes existent, les tarifs sont fixés : ce qui manque souvent, c'est l'espace, la méthode et le temps pour former l'équipe.</p>
     <div class="grid4">
-      <div class="card fact"><div class="n">À l'acte</div><h3>Les entretiens sont payés à l'acte</h3><p>Depuis le 8 janvier 2025, chaque entretien est facturé le jour où il est réalisé, sans attendre la fin de la séquence.</p></div>
-      <div class="card fact"><div class="n">Dès 11 ans</div><h3>Vous prescrivez et vaccinez</h3><p>Les vaccins du calendrier, après la formation prévue par l'arrêté du 8 août 2023.</p></div>
-      <div class="card fact"><div class="n">Test + traitement</div><h3>Angine et cystite à l'officine</h3><p>Le TROD est réalisé à l'officine et, s'il est positif, vous délivrez l'antibiotique sans ordonnance (depuis juin 2024).</p></div>
-      <div class="card fact"><div class="n">29,60 €</div><h3>La téléconsultation en Martinique</h3><p>Tarif du généraliste, pris en charge comme une consultation. Pour vous : un forfait d'équipement puis une rémunération annuelle.</p></div>
+      <div class="card fact f1"><span class="fic">💶</span><div class="n">À l'acte</div><h3>Les entretiens sont payés à l'acte</h3><p>Depuis le 8 janvier 2025, chaque entretien est facturé le jour où il est réalisé, sans attendre la fin de la séquence.</p></div>
+      <div class="card fact f2"><span class="fic">💉</span><div class="n">Dès 11 ans</div><h3>Vous prescrivez et vaccinez</h3><p>Les vaccins du calendrier, après la formation prévue par l'arrêté du 8 août 2023.</p></div>
+      <div class="card fact f3"><span class="fic">🧪</span><div class="n">Test + traitement</div><h3>Angine et cystite à l'officine</h3><p>Le TROD est réalisé à l'officine et, s'il est positif, vous délivrez l'antibiotique sans ordonnance (depuis juin 2024).</p></div>
+      <div class="card fact f4"><span class="fic">🩺</span><div class="n">29,60 €</div><h3>La téléconsultation en Martinique</h3><p>Tarif du généraliste, pris en charge comme une consultation. Pour vous : un forfait d'équipement puis une rémunération annuelle.</p></div>
     </div>
     <p class="src">Sources : convention nationale pharmaceutique et avenants ; arrêtés du 8 août 2023 et du 17 juin 2024 ; ameli.fr (tarifs Guadeloupe-Martinique, décembre 2026 ; assistance à la téléconsultation, mai 2026).</p>
   </div>
@@ -258,7 +296,7 @@ footer a{color:#c4eb8e}
   <img src="logo-made-in-france.png" alt="Made in France">
   <img src="logo-conforme-convention.png" alt="Conforme à la convention pharmaceutique">
 </div>
-        <details><summary>Ce que nous installons</summary><ul>
+        <details><summary><span class="q">Ce que nous installons</span><span class="tg"><span class="tl"></span></span></summary><ul>
           <li>Medispot ONE : dispositif médical CE classe IIa, 260 g, 6 outils (tension, température, saturation, otoscope, stéthoscope, fréquence cardiaque), 8 h d'autonomie, garantie 2 ans.</li>
           <li>Utilisable avec la plateforme de rendez-vous en ligne de votre choix (ClikOdoc, Doctolib, Maiia…).</li>
           <li>Déjà équipé (Medadom ou autre) ? Nous intégrons votre solution : formule Connect.</li>
@@ -274,7 +312,7 @@ footer a{color:#c4eb8e}
           <li>Anticancéreux oraux, 1re année<b>63 € ou 84 €</b></li>
           <li>Mon Bilan Prévention<b>31,50 €</b></li>
         </ul>
-        <details><summary>Les 8 dispositifs couverts</summary><ul>
+        <details><summary><span class="q">Les 8 dispositifs couverts</span><span class="tg"><span class="tl"></span></span></summary><ul>
           <li>AVK, AOD, asthme, anticancéreux oraux, bilan partagé de médication : séquences annuelles, puis 31,50 € par an en suivi.</li>
           <li>Femme enceinte et opioïdes de palier II : 5,25 € l'entretien.</li>
           <li>Mon Bilan Prévention : 31,50 €, pris en charge à 100 %.</li>
@@ -290,7 +328,7 @@ footer a{color:#c4eb8e}
           <li>TROD angine ou cystite<b>10,50 € / 15,75 €</b></li>
           <li>Kit de dépistage colorectal<b>3 €</b></li>
         </ul>
-        <details><summary>Les missions couvertes</summary><ul>
+        <details><summary><span class="q">Les missions couvertes</span><span class="tg"><span class="tl"></span></span></summary><ul>
           <li>Vaccination, TROD angine et cystite, Mon Bilan Prévention, kit colorectal, contraception d'urgence, arrêt du tabac.</li>
           <li>Calendrier des campagnes et animations avec les partenaires du territoire.</li>
           <li>Relais de santé publique : 3114, chlordécone, dengue, sargasses, brumes de sable.</li>
@@ -366,19 +404,9 @@ footer a{color:#c4eb8e}
         <tr><td class="lbl">Site d'information patients aux couleurs de l'officine</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr>
         <tr><td class="lbl">Paramétrage des codes et contrôle de la facturation<small>Déclaration amelipro, premières FSE, suivi des rejets</small></td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr>
         <tr><td class="lbl">Plan de démarrage sur 30 jours et indicateurs de pilotage</td><td><span class="ok">✓</span></td><td><span class="ok">✓</span></td></tr>
-        <tr><td class="lbl">Vous voulez ensuite le Medispot ONE ?<small>Si, dans les 12 mois, vous remplacez votre solution actuelle par le Medispot ONE, vous ne payez que le matériel : 2 000 € TTC (2 690 € avec écran), au lieu de repayer l'offre complète.</small></td><td><span class="no">—</span></td><td><span class="ok">✓</span></td></tr>
       </tbody>
     </table>
-    <div class="excl">
-      <div class="card"><b style="color:var(--marine)">Non inclus</b><ul>
-        <li>L'abonnement à votre plateforme de rendez-vous en ligne (type ClikOdoc, Doctolib, Maiia…), que vous choisissez librement.</li>
-        <li>Les consommables (embouts, produits de désinfection) et les produits de santé.</li>
-        <li>Les formations réglementaires obligatoires (vaccination, TROD), dispensées par des organismes habilités : nous vous orientons.</li></ul></div>
-      <div class="card"><b style="color:var(--marine)">Bon à savoir</b><ul>
-        <li>Le forfait équipement de 1 225 € n'est versé que la 1re année de téléconsultation dans l'officine.</li>
-        <li>Les rémunérations dépendent de votre activité réelle et de la convention en vigueur.</li>
-        <li>Un devis détaillé vous est remis après l'audit, avec les modalités de paiement.</li></ul></div>
-    </div>
+    <div class="excl"><span class="excl-ic">ⓘ</span><div><b>Non inclus</b><p>L'abonnement à votre plateforme de rendez-vous en ligne (type ClikOdoc, Doctolib, Maiia…), que vous choisissez librement.</p></div></div>
 
     <h3 style="margin-top:46px;font-size:24px">Le déploiement en 30 jours</h3>
     <div class="steps">
@@ -422,12 +450,13 @@ footer a{color:#c4eb8e}
   <div class="wrap" style="max-width:860px">
     <span class="eyebrow">Questions fréquentes</span>
     <h2 style="margin-bottom:26px">Vos questions avant de vous lancer</h2>
-    <details><summary>J'ai déjà Medadom (ou une autre solution). Le Pôle Santé m'intéresse-t-il ?</summary><p>Oui : c'est la formule Connect, à 2 999 € TTC. Nous conservons votre solution et l'intégrons au parcours du Pôle Santé (signalétique, local, accompagnement), et vous bénéficiez de l'ensemble des espaces 2 et 3. Vérifiez simplement que votre contrat permet l'aménagement prévu.</p></details>
-    <details><summary>Faut-il une plateforme de rendez-vous ? Est-elle incluse ?</summary><p>Les patients prennent rendez-vous avec le médecin téléconsultant via une plateforme de rendez-vous en ligne (type ClikOdoc, Doctolib, Maiia…). Vous choisissez librement la vôtre ; son abonnement n'est pas inclus dans l'offre Pôle Santé. Le Medispot ONE s'utilise quelle que soit la plateforme retenue.</p></details>
-    <details><summary>Est-ce conforme à la convention pharmaceutique ?</summary><p>Oui. Tous les actes présentés sont prévus par la convention nationale des pharmaciens et ses avenants, ou par les arrêtés en vigueur. Nos livrets citent leurs sources officielles (ameli.fr, Ordre des pharmaciens, HAS, ARS) et sont mis à jour à chaque évolution.</p></details>
-    <details><summary>Combien de temps faut-il à mon équipe ?</summary><p>Le déploiement se fait en 30 jours. La formation est organisée par espace, en sessions courtes compatibles avec l'activité de l'officine. Les livrets et les quiz permettent ensuite à chacun de progresser à son rythme.</p></details>
-    <details><summary>Les montants du simulateur sont-ils garantis ?</summary><p>Non. Les tarifs sont officiels, mais les honoraires dépendent de votre activité réelle : repérage au comptoir, créneaux, organisation. C'est précisément ce que l'accompagnement travaille avec votre équipe.</p></details>
-    <details><summary>Qui est ElodiaTech ?</summary><p>ElodiaTech est la start'up qui développe la santé de proximité. Basée à Saint-Joseph, en Martinique, elle conçoit des solutions concrètes pour rapprocher les soins des patients : téléconsultation, organisation des officines et des structures de santé, outils numériques et accompagnement à la facturation. Vous avez un interlocuteur unique sur place et un SAV local.</p></details>
+    <p class="faq-hint">Cliquez sur une question pour découvrir la réponse.</p>
+    <details><summary><span class="q">J'ai déjà Medadom (ou une autre solution). Le Pôle Santé m'intéresse-t-il ?</span><span class="tg"><span class="tl"></span></span></summary><p>Oui : c'est la formule Connect, à 2 999 € TTC. Nous conservons votre solution et l'intégrons au parcours du Pôle Santé (signalétique, local, accompagnement), et vous bénéficiez de l'ensemble des espaces 2 et 3. Vérifiez simplement que votre contrat permet l'aménagement prévu.</p></details>
+    <details><summary><span class="q">Faut-il une plateforme de rendez-vous ? Est-elle incluse ?</span><span class="tg"><span class="tl"></span></span></summary><p>Les patients prennent rendez-vous avec le médecin téléconsultant via une plateforme de rendez-vous en ligne (type ClikOdoc, Doctolib, Maiia…). Vous choisissez librement la vôtre ; son abonnement n'est pas inclus dans l'offre Pôle Santé. Le Medispot ONE s'utilise quelle que soit la plateforme retenue.</p></details>
+    <details><summary><span class="q">Est-ce conforme à la convention pharmaceutique ?</span><span class="tg"><span class="tl"></span></span></summary><p>Oui. Tous les actes présentés sont prévus par la convention nationale des pharmaciens et ses avenants, ou par les arrêtés en vigueur. Nos livrets citent leurs sources officielles (ameli.fr, Ordre des pharmaciens, HAS, ARS) et sont mis à jour à chaque évolution.</p></details>
+    <details><summary><span class="q">Combien de temps faut-il à mon équipe ?</span><span class="tg"><span class="tl"></span></span></summary><p>Le déploiement se fait en 30 jours. La formation est organisée par espace, en sessions courtes compatibles avec l'activité de l'officine. Les livrets et les quiz permettent ensuite à chacun de progresser à son rythme.</p></details>
+    <details><summary><span class="q">Les montants du simulateur sont-ils garantis ?</span><span class="tg"><span class="tl"></span></span></summary><p>Non. Les tarifs sont officiels, mais les honoraires dépendent de votre activité réelle : repérage au comptoir, créneaux, organisation. C'est précisément ce que l'accompagnement travaille avec votre équipe.</p></details>
+    <details><summary><span class="q">Qui est ElodiaTech ?</span><span class="tg"><span class="tl"></span></span></summary><p>ElodiaTech est la start'up qui développe la santé de proximité. Basée à Saint-Joseph, en Martinique, elle conçoit des solutions concrètes pour rapprocher les soins des patients : téléconsultation, organisation des officines et des structures de santé, outils numériques et accompagnement à la facturation. Vous avez un interlocuteur unique sur place et un SAV local.</p></details>
   </div>
 </section>
 
@@ -437,10 +466,52 @@ footer a{color:#c4eb8e}
     <h2>Réservez votre audit offert</h2>
     <p class="lead">Remplissez ce formulaire en 2 minutes : nous venons à l'officine, étudions votre espace et votre patientèle, et vous remettons une proposition chiffrée. Réponse sous 48 h.</p>
     <div class="formbox">
-      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLScaFwP65n_S8Jw5f9HCM0Z4_MSlKjlaWfq8Wuod3Ys-Fe78wA/viewform?embedded=true" title="Formulaire de demande d'audit Pôle Santé" loading="lazy">Chargement du formulaire…</iframe>
+      <form id="auditForm" class="aform" action="https://docs.google.com/forms/d/e/1FAIpQLScaFwP65n_S8Jw5f9HCM0Z4_MSlKjlaWfq8Wuod3Ys-Fe78wA/formResponse" method="POST" novalidate>
+        <div class="fg2">
+          <label>Nom et prénom *<input name="entry.469810439" required autocomplete="name"></label>
+          <label>Nom de la pharmacie *<input name="entry.1496258335" required autocomplete="organization"></label>
+          <label>Commune *<input name="entry.2041581061" required autocomplete="address-level2"></label>
+          <label>Téléphone *<input name="entry.686420179" type="tel" required pattern="[0-9 +().\-]{8,20}" autocomplete="tel"></label>
+          <label class="full">E-mail *<input name="entry.1907298770" type="email" required autocomplete="email"></label>
+        </div>
+        <fieldset><legend>Votre officine propose-t-elle déjà la téléconsultation ? *</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="entry.126143409" value="Non" required><span>Non</span></label>
+            <label class="chip"><input type="radio" name="entry.126143409" value="Oui, avec Medadom"><span>Oui, avec Medadom</span></label>
+            <label class="chip"><input type="radio" name="entry.126143409" value="Oui, avec une autre solution"><span>Oui, avec une autre solution</span></label>
+          </div></fieldset>
+        <fieldset><legend>Formule envisagée *</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="entry.933740784" value="Formule Complète (4 999 € TTC)" required><span>Formule Complète · 4 999 € TTC</span></label>
+            <label class="chip"><input type="radio" name="entry.933740784" value="Formule Connect (2 999 € TTC)"><span>Formule Connect · 2 999 € TTC</span></label>
+            <label class="chip"><input type="radio" name="entry.933740784" value="Je ne sais pas encore"><span>Je ne sais pas encore</span></label>
+          </div></fieldset>
+        <fieldset><legend>Espaces qui vous intéressent en priorité</legend>
+          <div class="chips">
+            <label class="chip"><input type="checkbox" name="entry.894332418" value="Téléconsultation assistée"><span>Téléconsultation assistée</span></label>
+            <label class="chip"><input type="checkbox" name="entry.894332418" value="Entretiens pharmaceutiques"><span>Entretiens pharmaceutiques</span></label>
+            <label class="chip"><input type="checkbox" name="entry.894332418" value="Prévention et dépistage"><span>Prévention et dépistage</span></label>
+          </div></fieldset>
+        <label>Vos disponibilités pour l'audit (jours, créneaux)<textarea name="entry.2005130148" rows="2"></textarea></label>
+        <label>Message ou question<textarea name="entry.35351038" rows="3"></textarea></label>
+        <p class="ferr" id="ferr" hidden>Merci de compléter les champs marqués d'un astérisque (*).</p>
+        <button type="submit" class="btn btn-v fsend">Envoyer ma demande d'audit</button>
+        <p class="fnote">Vos coordonnées servent uniquement à vous recontacter au sujet de l'audit.</p>
+      </form>
+      <div class="fok" id="fok" hidden><div class="fok-ic">✓</div><h3>Merci, votre demande est bien reçue !</h3><p>ElodiaTech vous recontacte sous 48 h pour fixer la date de l'audit.</p></div>
     </div>
-    <p style="margin-top:18px;color:#e2e8f0;font-size:15px">Le formulaire ne s'affiche pas ? <a href="https://docs.google.com/forms/d/e/1FAIpQLScaFwP65n_S8Jw5f9HCM0Z4_MSlKjlaWfq8Wuod3Ys-Fe78wA/viewform" target="_blank" rel="noopener" style="color:#c4eb8e">Ouvrez-le dans un nouvel onglet</a> · ou appelez Frédéric ARNOBE au <a href="tel:+596696412255" style="color:#c4eb8e">0696 41 22 55</a></p>
+    <p style="margin-top:18px;color:#e2e8f0;font-size:15px">Vous préférez appeler ? Frédéric ARNOBE au <a href="tel:+596696412255" style="color:#c4eb8e">0696 41 22 55</a> · <a href="mailto:frederic.arnobe@elodiatech.fr" style="color:#c4eb8e">frederic.arnobe@elodiatech.fr</a></p>
   </div>
+<script>
+(function(){var f=document.getElementById('auditForm');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();var err=document.getElementById('ferr');
+f.querySelectorAll('.bad').forEach(function(x){x.classList.remove('bad')});
+if(!f.checkValidity()){err.hidden=false;f.querySelectorAll(':invalid').forEach(function(x){(x.closest('fieldset')||x).classList.add('bad')});var first=f.querySelector(':invalid');if(first)first.focus();return;}
+err.hidden=true;var btn=f.querySelector('.fsend');btn.disabled=true;btn.textContent='Envoi en cours…';
+fetch(f.action,{method:'POST',mode:'no-cors',body:new FormData(f)}).then(function(){f.hidden=true;document.getElementById('fok').hidden=false;document.getElementById('contact').scrollIntoView({behavior:'smooth'});})
+.catch(function(){btn.disabled=false;btn.textContent='Envoyer ma demande d\'audit';err.textContent='L\'envoi a échoué. Vérifiez votre connexion ou appelez-nous au 0696 41 22 55.';err.hidden=false;});
+});})();
+</script>
 </section>
 
 <footer>
